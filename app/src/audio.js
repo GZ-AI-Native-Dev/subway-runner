@@ -8,24 +8,12 @@ export const SOUNDS = {
   jump: 'hero-jump.ogg',
   roll: 'hero-roll.ogg',
   dodge: 'hero-dodge.ogg',
-  stumble: 'hero-stumble.ogg',
   death: 'hero-death.ogg',
   deathHitcam: 'hero-death-hitcam.ogg',
-  hoverboardCrash: 'hero-hoverboard-crash.ogg',
-  revive: 'hero-revive.ogg',
   coin: 'pickup-coin.ogg',
   powerup: 'pickup-powerup.ogg',
-  powerdown: 'pickup-powerdown.ogg',
   jetpackStart: 'special-jetpack-start.ogg',
-  jetpack: 'special-jetpack.ogg',
-  magnet: 'special-magnet.ogg',
-  guardStart: 'guard-start.ogg',
-  guardCatch: 'guard-catch.ogg',
-  unlock: 'unlock.ogg',
   guiTap: 'gui-tap.ogg',
-  guiCoin: 'gui-coin.ogg',
-  mission: 'mission-notification.ogg',
-  prize: 'open-prize.ogg',
 }
 const THEME = 'theme.ogg'
 
@@ -109,5 +97,4 @@ export function setMuted(m) {
   if (muted) stopMusic()
 }
 
-export function isMuted() { return muted }
 export function hasSound(name) { return buffers.has(name) }

@@ -1,5 +1,5 @@
 {
-  "revision": 7,
+  "revision": 10,
   "brief": {
     "question": "Recreate the Subway Surfers endless-runner game (the WebGL one in the poki hero banner) as a standalone full-screen browser game in Three.js.",
     "purpose": "Recreate the Subway Surfers gameplay as shown embedded in the poki hero banner, as an original-browser-game deliverable.",
@@ -63,8 +63,16 @@
         "ev_48c7df246852497d7d3f33344eba93011b82703a59cbe017fc6aaa232fc1da43"
       ],
       "confidence": "derived"
+    },
+    {
+      "id": "fnd_3",
+      "statement": "FLOW_SPEC §6 verification passed on every screen. All 11 states (title, play, pause, me, toprun, settings, saveme, highscore, results, boosts, shop) return pass:true with correct DOM landmarks, and a 21s real run shows score rising, trains present, zero console errors. The highscore splash now matches refs/orig/14 — a WebGL gradient background (orange→yellow→green) with the 3D Jake running in front, the env hidden so nothing pokes through.",
+      "evidence_ids": [
+        "ev_48c7df246852497d7d3f33344eba93011b82703a59cbe017fc6aaa232fc1da43"
+      ],
+      "confidence": "observed"
     }
   ],
-  "handoff": "Built the full Three.js endless-runner game in app/ (Vite, output static in app/dist). Start screen, HUD, and game-over all match the poki banner. Gameplay is fair (one lane always free per row) with speed ramp, jump/roll, coins, crash and restart, localStorage best. npm install && npm run build succeeds; the check rendered the scene at 1440/768/390. rebuild_check's page-likeness fails because it scores the 4388px Poki article page and the four /en/* category pages, but the person asked for ONLY the game (no portal/FAQ/footer), so that comparison is intentionally unresolvable — do not 'fix' it by rebuilding the landing page. Next idea: add a hoverboard power-up or a second character to the SHOP.",
-  "updated": "2026-12-09T01:32:36Z"
+  "handoff": "Task 4 DONE and reported. Fixed the real bugs found in verification: (1) highscore splash gradient was an opaque DOM overlay covering the canvas, hiding Jake — now a WebGL scene.background (canvas texture) with env hidden, so the 3D character runs in front of it, matching refs/orig/14. (2) flow-shots.mjs pass flags were all false because q() is async — await q(sel)?.prop read .prop off the promise, not the resolved object; parenthesised (await q(sel))?.prop fixed all 11 states. (3) shared .fl-ns-h heading query misreported shop as \"High Scores\"; scoped per overlay id. All 11 states pass, 21s run proves the loop (score rose, 15 trains, zero console errors), npm run build green. Report written to tools/REPORT.md. NOT done (stated in report): guard+dog §4.3 absent from saveme; title backdrop §4.1 is CSS \"LAS VEGAS\" wordmark over blurred scene, not real env-idle composition. rebuild_check 15% is game-vs-Poki-page, unchanged from rounds 1-3, unresolvable by design. If asked next: add guard+dog or the real title backdrop.",
+  "updated": "2026-12-09T09:34:46Z"
 }

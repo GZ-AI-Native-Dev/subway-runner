@@ -1,0 +1,190 @@
+{
+  "id": "ev_b4f90ee182c14da380eb86de6c6ba7feb934c7bb7fdd3dc271990c0b00fec42a",
+  "subject": {
+    "kind": "website",
+    "name": "http://127.0.0.1:50368/"
+  },
+  "operation": "web_site_capture",
+  "params": {
+    "include_html": false,
+    "max_height": 12000,
+    "noise_pass": false,
+    "visitor_view": true,
+    "widths": [
+      1440,
+      768,
+      390
+    ]
+  },
+  "result": {
+    "counts": {
+      "forms": 0,
+      "headings": 0,
+      "images": 11,
+      "links": 0,
+      "outline": 7
+    },
+    "design": {
+      "backgrounds": [
+        {
+          "count": 3,
+          "value": "#0b1330"
+        },
+        {
+          "count": 1,
+          "value": "#1f9e4d"
+        }
+      ],
+      "font_sizes": [
+        {
+          "count": 1,
+          "value": "13px"
+        },
+        {
+          "count": 1,
+          "value": "96px"
+        },
+        {
+          "count": 1,
+          "value": "118px"
+        },
+        {
+          "count": 1,
+          "value": "34px"
+        }
+      ],
+      "font_weights": [
+        {
+          "count": 4,
+          "value": "900"
+        }
+      ],
+      "fonts": [
+        {
+          "count": 3,
+          "value": "\"Trebuchet MS\", Verdana, Nunito, \"Segoe UI\", system-ui, sans-serif"
+        },
+        {
+          "count": 1,
+          "value": "Arial"
+        }
+      ],
+      "max_widths": [],
+      "radii": [
+        {
+          "count": 2,
+          "value": "14px"
+        },
+        {
+          "count": 2,
+          "value": "12px"
+        },
+        {
+          "count": 1,
+          "value": "6px"
+        }
+      ],
+      "shadows": [],
+      "spacing": [
+        {
+          "count": 4,
+          "value": "10px"
+        },
+        {
+          "count": 2,
+          "value": "5px"
+        },
+        {
+          "count": 2,
+          "value": "26px"
+        }
+      ],
+      "text_colors": [
+        {
+          "count": 2,
+          "value": "#ffffff"
+        },
+        {
+          "count": 1,
+          "value": "#eef2ff"
+        },
+        {
+          "count": 1,
+          "value": "#fff4d6"
+        }
+      ]
+    },
+    "files": [
+      "README.md",
+      "capture.json"
+    ],
+    "html_bytes": 0,
+    "output_directory": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/checks/round-0",
+    "screenshots": [
+      {
+        "css_width": 1440,
+        "cut": false,
+        "file": "screenshot-1440.png",
+        "height": 900,
+        "sha256": "90a2117bb9bf75939eeec75332a3b81b7c8e8d0b767eaf594c2bf5f5ae358cd8",
+        "width": 1440
+      },
+      {
+        "css_width": 768,
+        "cut": false,
+        "file": "screenshot-768.png",
+        "height": 900,
+        "sha256": "143d7a6e79b0f2032c858ceea64d19392a00c026a5277d0bebcceed96bb3a89d",
+        "width": 768
+      },
+      {
+        "css_width": 390,
+        "cut": false,
+        "file": "screenshot-390.png",
+        "height": 900,
+        "sha256": "1ae3565a7c3c3752b20252217bd07f55cc0ff66fc86cc05bf354582b1282f808",
+        "width": 390
+      }
+    ],
+    "sign_in_page": false,
+    "signed_in": false,
+    "signed_in_site": null,
+    "title": "Subway Runner",
+    "url": "http://127.0.0.1:50368/"
+  },
+  "summary": "Captured http://127.0.0.1:50368/: 3 screenshot(s), 7 outline items, 0 headings, 11 images, 0 links, 0 forms → /Users/mac/Downloads/出海小游戏插件/subway-surfers-game/checks/round-0.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "one_state",
+      "message": "One state of the page: menus, dialogs and content behind interactions are not opened."
+    },
+    {
+      "code": "visitor_view",
+      "message": "Clean room: only what a visitor sees was kept (screenshots, visible text, measured layout and styles); not the page's HTML, CSS rules, scripts, requests or errors."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "http://127.0.0.1:50368/"
+    },
+    {
+      "kind": "path",
+      "value": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/checks/round-0"
+    }
+  ],
+  "links": []
+}

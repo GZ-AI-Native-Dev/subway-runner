@@ -5,83 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>Subway Runner</title>
     <link rel="stylesheet" href="./src/style.css" />
+    <script>
+      // style.css paints atlas frames through var(--ui-atlas). A raw url() inside the
+      // stylesheet would be resolved by Vite against the CSS file (base is './'), so the
+      // atlas URL is computed here against the document instead.
+      document.documentElement.style.setProperty(
+        '--ui-atlas', 'url("' + new URL('./game/ui.webp', document.baseURI).href + '")'
+      );
+    </script>
   </head>
   <body>
     <div id="app">
       <canvas id="scene"></canvas>
 
-      <!-- In-game HUD -->
-      <div id="hud" class="hidden">
-        <div class="hud-left">
-          <button id="btn-pause" class="round" title="Pause" aria-label="Pause">&#10073;&#10073;</button>
-        </div>
-        <div class="hud-right">
-          <div class="hud-score-row"><span id="multiplier" class="mult">x1</span><span id="score">000000</span></div>
-          <div class="hud-coin-row"><span class="coin"></span><span id="coin-count">0</span></div>
-          <div class="hud-toggles">
-            <button id="btn-settings" class="round small" title="Settings" aria-label="Settings">&#9881;</button>
-            <button id="btn-sound" class="round small on" title="Sound" aria-label="Sound">&#128266;</button>
-          </div>
-        </div>
-      </div>
-      </div>
-
-      <!-- Start screen -->
-      <div id="start">
-        <div class="title">
-          <span class="title-word top">SUBWAY</span>
-          <span class="title-word bottom">RUNNER</span>
-        </div>
-        <div id="press" class="press">PRESS&nbsp;TO&nbsp;PLAY</div>
-        <div class="start-buttons">
-          <button class="chip" data-panel="toprun">
-            <span class="chip-ico">&#127942;</span>TOP RUN
-          </button>
-          <button class="chip" data-panel="me">
-            <span class="chip-ico">&#129449;</span>ME
-          </button>
-          <button class="chip" data-panel="shop">
-            <span class="chip-ico">&#128717;</span>SHOP
-          </button>
-        </div>
-        <div class="hint start-hint">Click, tap or press SPACE to play</div>
-        <div class="hint">Move &larr; &rarr; &nbsp; Jump &uarr; &nbsp; Roll &darr; &nbsp; &mdash; or swipe</div>
-      </div>
-
-      <!-- Panel (TOP RUN / ME / SHOP placeholders) -->
-      <div id="panel" class="hidden">
-        <div class="panel-card">
-          <div class="panel-head">
-            <span id="panel-title"></span>
-            <button id="panel-close" class="close" aria-label="Close">&times;</button>
-          </div>
-          <div id="panel-body"></div>
-        </div>
-      </div>
-
-      <!-- Pause overlay -->
-      <div id="pause" class="hidden">
-        <div class="pause-card">
-          <div class="pause-title">PAUSED</div>
-          <button id="resume" class="big-btn">RESUME</button>
-          <button id="restart-pause" class="big-btn ghost">RESTART</button>
-        </div>
-      </div>
-
-      <!-- Game over -->
-      <div id="over" class="hidden">
-        <div class="over-card">
-          <div id="new-top" class="new-top hidden">&#11088; NEW TOP RUN!</div>
-          <div class="over-label">SCORE</div>
-          <div id="final-score" class="over-score">0</div>
-          <div class="over-row">
-            <div class="over-stat"><span class="lbl">TOP RUN</span><span id="best">0</span></div>
-            <div class="over-stat"><span class="lbl">COINS</span><span id="final-coins">0</span></div>
-          </div>
-          <button id="restart" class="big-btn">RUN AGAIN</button>
-          <div class="press-sm">press any key to run</div>
-        </div>
-      </div>
     </div>
 
     <script type="module" src="./src/main.js"></script>

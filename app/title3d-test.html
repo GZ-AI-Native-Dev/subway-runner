@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>title3d test</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #hud { position: fixed; left: 8px; top: 8px; font: 11px/1.35 monospace; color: #fff; background: rgba(0,0,0,.5);
+         padding: 6px 8px; border-radius: 4px; white-space: pre; pointer-events: none; max-width: 46vw; }
+</style></head>
+<body>
+<div id="hud">loading…</div>
+<script type="module">
+// Standalone harness for src/title3d.js - builds the title hero shot and renders it full screen.
+//   ?t=0.3        freeze the paintIdle clip at that time (seconds), for screenshots
+//   ?decal=0      hide the "LAS VEGAS" wall decal (main.js may prefer its own DOM wordmark)
+//   ?rate=0.6     animation rate
+//   ?hud=1        show the info box (hidden by default so the page is a clean full-screen shot)
+// tuning overrides, merged into the module's defaults (numbers):
+//   ?cx=..&cy=..&cz=..&yaw=..&pitch=..   camera position / yaw from the wall normal / pitch
+//   ?fov=40  ?yard=1.18  ?extend=18  ?envmin=30
+//   ?jx=..&jy=..&jz=..&jrot=..&jscale=..&jhead=..&jwin=a,b   Jake position / rotation about y (degrees)
+//                 / scale / extra head yaw (degrees) and the clip window it applies to (seconds)
+//   ?bx=..&by=..&bz=..&brot=..&bscale=.. bag position / rotation / scale
+//   ?bone=L_Hand_jnt&gx=..&gy=..&gz=..&grx=..&gry=..&grz=..&gs=..   spray-can grip
+//   ?tstart=16     clip time the title opens on (seconds into paintIdle)
+//   ?dscale=0.64   size of the wall decal
+import * as THREE from 'three'
+import { loadAssets } from '/src/assets.js'
+import { createTitle3D } from '/src/title3d.js'
+
+const q = new URLSearchParams(location.search)
+const num = k => (q.has(k) ? +q.get(k) : undefined)
+const hud = document.getElementById('hud')
+
+const assets = await loadAssets()
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+renderer.setPixelRatio(1)
+renderer.setSize(innerWidth, innerHeight)
+document.body.appendChild(renderer.domElement)
+
+const cfg = { cam: {}, wall: {}, jake: {}, bag: {}, grip: { pos: [], rotDeg: [] } }
+const set = (o, k, v) => { if (v !== undefined && !Number.isNaN(v)) o[k] = v }
+set(cfg.cam, 'x', num('cx')); set(cfg.cam, 'y', num('cy')); set(cfg.cam, 'z', num('cz'))
+set(cfg.cam, 'yawDeg', num('yaw')); set(cfg.cam, 'pitchDeg', num('pitch'))
+set(cfg, 'fov', num('fov')); set(cfg, 'yardScale', num('yard')); set(cfg.wall, 'extend', num('extend'))
+set(cfg, 'envMinX', num('envmin')); set(cfg, 'clipRate', num('rate')); set(cfg.decal, 'scale', num('dscale'))
+set(cfg.jake, 'x', num('jx')); set(cfg.jake, 'y', num('jy')); set(cfg.jake, 'z', num('jz')); set(cfg.jake, 'rotYDeg', num('jrot')); set(cfg.jake, 'scale', num('jscale')); set(cfg.jake, 'headYawDeg', num('jhead')); if (q.get('jwin')) cfg.jake.headYawWindow = q.get('jwin').split(',').map(Number); set(cfg, 'clipStart', num('tstart'))
+set(cfg.bag, 'x', num('bx')); set(cfg.bag, 'y', num('by')); set(cfg.bag, 'z', num('bz'))
+set(cfg.bag, 'rotYDeg', num('brot')); set(cfg.bag, 'scale', num('bscale'))
+set(cfg.grip, 'bone', q.get('bone') || undefined)
+set(cfg.grip.pos, '0', num('gx')); set(cfg.grip.pos, '1', num('gy')); set(cfg.grip.pos, '2', num('gz'))
+set(cfg.grip.rotDeg, '0', num('grx')); set(cfg.grip.rotDeg, '1', num('gry')); set(cfg.grip.rotDeg, '2', num('grz'))
+set(cfg.grip, 'scale', num('gs'))
+
+const t3d = await createTitle3D({ assets, renderer, decal: q.get('decal') !== '0', cfg })
+const C = t3d.debug.CFG
+const frozen = q.has('t')
+if (frozen) t3d.setTime(+q.get('t'))
+
+addEventListener('resize', () => {
+  renderer.setSize(innerWidth, innerHeight)
+  t3d.resize(innerWidth, innerHeight)
+})
+
+let last = performance.now()
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000)
+  last = now
+  if (!frozen) t3d.update(dt)
+  renderer.render(t3d.scene, t3d.camera)
+  requestAnimationFrame(loop)
+}
+requestAnimationFrame(loop)
+
+hud.textContent = JSON.stringify({ info: t3d.debug.info, cam: C.cam, jake: C.jake, bag: C.bag, grip: C.grip }, null, 1)
+if (q.get('hud') !== '1') hud.style.display = 'none'
+window.__t3d = t3d
+window.__THREE = THREE
+window.__renderer = renderer
+window.__t3dReady = true
+</script>
+</body></html>

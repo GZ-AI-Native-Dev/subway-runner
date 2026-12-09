@@ -336,146 +336,20 @@ export function buildPK(pk, { resolveTexture, animRig = null, lit = false } = {}
   return { root, objs, materials, geometries: geoms, skeletons: [...skelCache.values()], bakes, rig, updateSkins, meta }
 }
 
-// Retarget an animation pack onto this character rig.
-// The two packs describe the same skeleton but their joints use different local axes, so the
-// animation's absolute local rotations cannot be applied directly. We take the world-space
-// rotation delta of each joint (animated vs that pack's own rest pose) and re-apply it to the
-// character rig's rest pose, then convert back to local rotations.
-export function buildRetargetedClips(animPk, rig, { fps = 24, clips, animIndex = 0, sampleRate = 30 } = {}) {
-  const anim = animPk.meta.animations?.[animIndex]
-  if (!anim || !rig.bones.length) return {}
-  const aNodes = animPk.meta.nodes
-  const aParent = new Array(aNodes.length).fill(-1)
-  aNodes.forEach((n, i) => (n.children || []).forEach(c => { aParent[c] = i }))
-  const chan = new Map()
-  for (const d of anim.data) chan.set(d.id, d)
-
-  const dec = tr => {
-    const m = new THREE.Matrix4().fromArray(tr)
-    if (m.elements[15] === 0) m.elements[15] = 1
-    const p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3()
-    m.decompose(p, q, s)
-    return { p, q, s }
-  }
-  const aRest = aNodes.map(n => (n.transform ? dec(n.transform) : { p: new THREE.Vector3(), q: new THREE.Quaternion(), s: new THREE.Vector3(1, 1, 1) }))
-
-  // anim joints: every node that has a rotation channel, in hierarchy order
-  const aJoints = []
-  const visit = i => {
-    if (chan.has(i) && chan.get(i).r) aJoints.push(i)
-    for (const c of aNodes[i]?.children || []) visit(c)
-  }
-  aNodes.forEach((n, i) => { if (aParent[i] === -1) visit(i) })
-  const aIndex = new Map(aJoints.map((j, i) => [j, i]))
-  const aParentJoint = j => { let p = aParent[j]; while (p !== -1 && !aIndex.has(p)) p = aParent[p]; return p === -1 ? -1 : aIndex.get(p) }
-  const aBase = new Map()   // world rotation of each anim joint's parent chain outside the joints
-  for (const j of aJoints) {
-    let q = new THREE.Quaternion(), p = aParent[j]
-    while (p !== -1 && !aIndex.has(p)) { q = aRest[p].q.clone().multiply(q); p = aParent[p] }
-    aBase.set(j, q)
-  }
-
-  const sample = (c, t, size) => {
-    const times = c.times, values = c.values
-    const n = times.length
-    if (n === 1 || t <= times[0]) return Array.from(values.slice(0, size))
-    if (t >= times[n - 1]) return Array.from(values.slice((n - 1) * size, n * size))
-    let i = 0
-    while (i < n - 2 && times[i + 1] < t) i++
-    const k = (t - times[i]) / (times[i + 1] - times[i] || 1)
-    const a = values.slice(i * size, i * size + size), b = values.slice((i + 1) * size, (i + 1) * size + size)
-    if (size === 4) {
-      const qa = new THREE.Quaternion(a[0], a[1], a[2], a[3]), qb = new THREE.Quaternion(b[0], b[1], b[2], b[3])
-      qa.slerp(qb, k)
-      return [qa.x, qa.y, qa.z, qa.w]
-    }
-    return a.map((v, j) => v + (b[j] - v) * k)
-  }
-
-  const cBones = rig.bones
-  const cByName = new Map(cBones.map((b, i) => [b.name, i]))
-  // character rest world orientations
-  const cRestW = cBones.map(() => new THREE.Quaternion())
-  cBones.forEach((b, i) => {
-    const parentW = b.parent >= 0 ? cRestW[b.parent] : rig.baseQuat
-    cRestW[i] = parentW.clone().multiply(b.restQ)
-  })
-
-  const out = {}
-  const W = new THREE.Quaternion(), tmp = new THREE.Quaternion(), D = new THREE.Quaternion()
-  for (const [clipName, def] of Object.entries(clips)) {
-    const [f0, f1] = def.frames
-    const t0 = f0 / fps, t1 = f1 / fps
-    const steps = Math.max(2, Math.ceil((t1 - t0) * sampleRate))
-    const times = new Float32Array(steps + 1)
-    for (let s = 0; s <= steps; s++) times[s] = (t1 - t0) * (s / steps)
-    const qTracks = cBones.map(() => new Float32Array((steps + 1) * 4))
-    const rootIdx = cBones.findIndex(b => b.parent === -1)
-    const pTrack = new Float32Array((steps + 1) * 3)
-
-    for (let s = 0; s <= steps; s++) {
-      const t = t0 + times[s]
-      // anim rig world orientations (animated and rest)
-      const aW = new Map(), aWrest = new Map()
-      for (const j of aJoints) {
-        const c = chan.get(j)
-        const qv = sample(c.r, t, 4)
-        const q = new THREE.Quaternion(qv[0], qv[1], qv[2], qv[3])
-        const pj = aParentJoint(j)
-        const parentW = pj >= 0 ? aW.get(aJoints[pj]) : aBase.get(j)
-        aW.set(j, parentW.clone().multiply(q))
-        const parentRest = pj >= 0 ? aWrest.get(aJoints[pj]) : aBase.get(j)
-        aWrest.set(j, parentRest.clone().multiply(aRest[j].q))
-      }
-      // character local rotations from the world-space deltas
-      const cW = new Array(cBones.length)
-      for (let i = 0; i < cBones.length; i++) {
-        const b = cBones[i]
-        const aj = aNodes.findIndex(n => n.name === b.name)
-        if (aj >= 0 && aW.has(aj)) {
-          D.copy(aW.get(aj)).multiply(aWrest.get(aj).invert())
-          cW[i] = D.clone().multiply(cRestW[i])
-        } else {
-          cW[i] = (b.parent >= 0 ? cW[b.parent] : rig.baseQuat).clone().multiply(b.restQ)
-        }
-        const parentW = b.parent >= 0 ? cW[b.parent] : rig.baseQuat
-        tmp.copy(parentW).invert().multiply(cW[i])
-        qTracks[i][s * 4] = tmp.x; qTracks[i][s * 4 + 1] = tmp.y; qTracks[i][s * 4 + 2] = tmp.z; qTracks[i][s * 4 + 3] = tmp.w
-      }
-      // root motion: apply the anim root's translation delta in the shared parent space
-      if (rootIdx >= 0) {
-        const b = cBones[rootIdx]
-        const aj = aNodes.findIndex(n => n.name === b.name)
-        const c = aj >= 0 ? chan.get(aj) : null
-        const rest = aj >= 0 ? aRest[aj].p : new THREE.Vector3()
-        const pv = c?.t ? sample(c.t, t, 3) : [rest.x, rest.y, rest.z]
-        pTrack[s * 3] = b.restP.x + (pv[0] - rest.x)
-        pTrack[s * 3 + 1] = b.restP.y + (pv[1] - rest.y)
-        pTrack[s * 3 + 2] = b.restP.z + (pv[2] - rest.z)
-      }
-    }
-
-    const tracks = []
-    cBones.forEach((b, i) => {
-      tracks.push(new THREE.QuaternionKeyframeTrack(`${cBones[i].name}.quaternion`, times, qTracks[i]))
-    })
-    if (rootIdx >= 0) tracks.push(new THREE.VectorKeyframeTrack(`${cBones[rootIdx].name}.position`, times, pTrack))
-    out[clipName] = new THREE.AnimationClip(clipName, Math.max(0.01, t1 - t0), tracks)
-  }
-  return out
-}
-
 // Recompute every CPU-skinned mesh from the current bone matrices.
 // position = sum_i w_i * (boneWorld_i * inverseBind_i) * (bindMatrix * vertex), in world space.
+// One reusable set for the skeleton de-duplication: this runs every frame for every character,
+// so it must not allocate.
+const _bakeDone = new Set()
 export function updateBakes(bakes) {
   if (!bakes.length) return
-  const done = new Set()
-  for (const b of bakes) if (!done.has(b.skeleton)) { b.skeleton.update(); done.add(b.skeleton) }
+  _bakeDone.clear()
+  for (const b of bakes) if (!_bakeDone.has(b.skeleton)) { b.skeleton.update(); _bakeDone.add(b.skeleton) }
   for (const b of bakes) {
     const bm = b.skeleton.boneMatrices
     const M0 = (b.bindBasis || b.bindMatrix)?.elements || null
     const B = b.display?.elements || null
-    const si = b.skinIndex, sw = b.skinWeight
+    const si = b.skinIndex.array, sw = b.skinWeight.array
     const n = b.srcPos.count
     const sp = b.srcPos.array, bp = b.bakedPos, sn = b.srcNor?.array, bn = b.bakedNor
     for (let i = 0; i < n; i++) {
@@ -493,10 +367,11 @@ export function updateBakes(bakes) {
       }
       let ax = 0, ay = 0, az = 0, nx = 0, ny = 0, nz = 0
       const hasN = !!sn
+      const q = i * 4
       for (let k = 0; k < 4; k++) {
-        const w = sw.getComponent(i, k)
+        const w = sw[q + k]
         if (!w) continue
-        const o = si.getComponent(i, k) * 16
+        const o = si[q + k] * 16
         ax += (bm[o] * px + bm[o + 4] * py + bm[o + 8] * pz + bm[o + 12]) * w
         ay += (bm[o + 1] * px + bm[o + 5] * py + bm[o + 9] * pz + bm[o + 13]) * w
         az += (bm[o + 2] * px + bm[o + 6] * py + bm[o + 10] * pz + bm[o + 14]) * w

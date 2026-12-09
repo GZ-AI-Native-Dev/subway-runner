@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>level.js — top-down map of the first chunks</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #10141c; color: #dfe6f2; font: 12px/1.35 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #hint { position: fixed; right: 10px; top: 6px; font-size: 11px; color: #7d8ba3; }
+  #err { position: fixed; left: 10px; top: 6px; color: #ff6b6b; font: 12px/1.3 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hint">?seed=1&amp;chunks=6&amp;cols=3&amp;from=0</div>
+<div id="err"></div>
+<script type="module">
+import { createLevel, validate, buildVariant, SAFE_DISTANCE, LEVEL_INFO, TUNING } from './src/level.js';
+import { CHUNK_ORDER, CHUNK_VARIANTS, MAX_VARIANTS, UNIT } from './src/level-data.js';
+
+const q = new URLSearchParams(location.search);
+const SEED = Number(q.get('seed') ?? 1);
+const COUNT = Math.max(1, Number(q.get('chunks') ?? 6));
+const COLS = Math.max(1, Number(q.get('cols') ?? 3));
+const FROM = Math.max(0, Number(q.get('from') ?? 0));
+const FORCE = q.get('variant') != null ? Number(q.get('variant')) : null;
+
+const LANE_X = LEVEL_INFO.laneX;                       // [-4.3, 0, 4.3]
+const HALF_SPAN = 1.5 * 4.3;                           // half of the 3-lane band
+const COLORS = {
+  bg: '#10141c', cell: '#161b26', laneA: '#1a2030', laneB: '#1d2434', grid: '#26304a',
+  text: '#dfe6f2', dim: '#8794ab', train: '#3d4c6b', trainEdge: '#8fa3c8', moving: '#5a4a7a',
+  jump: '#2ecc71', roll: '#3498db', standard: '#e74c3c', ramp: '#7f8c9a',
+  coin: '#ffd23f', coinRoof: '#ff9f1c', coinArc: '#fff0b0',
+  pickup: '#c56cf0', obstacle: '#e67e22', deco: '#6b7a94', env: '#3fb6c8', opening: '#18392a',
+};
+const PICKUP_COLOR = {
+  magnet: '#ff5d8f', multiplier: '#4cc9f0', sneakers: '#80ed99', mysteryBox: '#c56cf0',
+  jetpack: '#ffd166', pogo: '#f78fb3', key: '#ffe66d',
+};
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  draw();
+}
+window.addEventListener('resize', resize);
+
+// ------------------------------------------------------------------ data ----
+let chunks = [];
+let error = null;
+try {
+  const level = createLevel({ seed: SEED });
+  if (FORCE == null) {
+    for (let i = 0; i < COUNT; i++) chunks.push(level.chunkAt(FROM + i));
+  } else {
+    // debug: force one branch of every chunk (no retry logic)
+    for (let i = 0; i < COUNT; i++) {
+      const name = CHUNK_ORDER[(FROM + i) % CHUNK_ORDER.length];
+      const b = buildVariant(name, FORCE, SEED);
+      chunks.push({
+        index: FROM + i, order: (FROM + i) % CHUNK_ORDER.length, name, variant: b.variant,
+        startDist: 0, lengthUnity: b.lengthUnity, lengthWorld: b.lengthWorld, items: b.items,
+        stats: b.stats, dropped: b.dropped, rejected: [], repaired: null,
+        validation: { ok: b.validation.ok, problems: b.validation.problems, stats: b.validation.stats },
+      });
+    }
+  }
+} catch (e) {
+  error = e;
+  document.getElementById('err').textContent = 'level.js failed: ' + (e && e.stack || e);
+}
+
+// --------------------------------------------------------------- helpers ----
+const shortModel = m => m.replace(/^train_/, '');
+function hatch(x, y, w, h, color, gap = 5) {
+  ctx.save();
+  ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.strokeStyle = color; ctx.lineWidth = 1;
+  for (let i = -h; i < w + h; i += gap) {
+    ctx.beginPath(); ctx.moveTo(x + i, y + h); ctx.lineTo(x + i + h, y); ctx.stroke();
+  }
+  ctx.restore();
+}
+function label(text, x, y, color = COLORS.text, size = 10, align = 'left', weight = '') {
+  ctx.font = (weight ? weight + ' ' : '') + size + 'px ui-monospace, Menlo, Consolas, monospace';
+  ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(text, x, y);
+}
+
+// ------------------------------------------------------------------ draw ----
+function draw() {
+  ctx.fillStyle = COLORS.bg; ctx.fillRect(0, 0, W, H);
+  label('level.js — top-down map', 10, 14, COLORS.text, 13, 'left', 'bold');
+  const titleW = ctx.measureText('level.js — top-down map').width;
+  label(`seed ${SEED}  ·  ${COUNT} chunks from #${FROM}  ·  z grows DOWN = running direction  ·  1 lane = 4.3 world`,
+    10 + titleW + 16, 14, COLORS.dim, 11);
+  if (error || !chunks.length) return;
+
+  const HEAD = 30, LEGEND = 44, GAP = 6;
+  const rows = Math.ceil(chunks.length / COLS);
+  const cellW = (W - GAP * (COLS + 1)) / COLS;
+  const cellH = (H - HEAD - LEGEND - GAP * (rows + 1)) / rows;
+  const maxLen = Math.max(...chunks.map(c => c.lengthWorld));
+  const LABEL_H = 30, LANE_H = 13;
+  const mapH = cellH - LABEL_H - LANE_H - 4;
+  const scale = mapH / maxLen;                        // px per world unit (uniform)
+  const laneW = (cellW - 16) / 3;
+
+  chunks.forEach((c, i) => {
+    const cx = GAP + (i % COLS) * (cellW + GAP);
+    const cy = HEAD + GAP + Math.floor(i / COLS) * (cellH + GAP);
+    const mapX = cx + 8, mapY = cy + LABEL_H + LANE_H;
+    const zToY = z => mapY + z * scale;
+    const laneX = lane => mapX + lane * laneW + laneW / 2;
+    const xToPx = x => mapX + (x + HALF_SPAN) / (2 * HALF_SPAN) * (3 * laneW);
+
+    // cell
+    ctx.fillStyle = COLORS.cell; ctx.fillRect(cx, cy, cellW, cellH);
+    // label
+    const okMark = c.validation.ok ? '✓' : '✗';
+    label(`#${c.index} ${c.name}`, cx + 6, cy + 9, COLORS.text, 10.5, 'left', 'bold');
+    label(`v${c.variant} · ${c.lengthWorld.toFixed(1)} world (${c.lengthUnity} Unity) · ${c.items.length} items · validate ${okMark}`,
+      cx + 6, cy + 21, c.validation.ok ? '#7bd88f' : '#ff6b6b', 9.5);
+    // lanes
+    for (let l = 0; l < 3; l++) {
+      ctx.fillStyle = l % 2 ? COLORS.laneB : COLORS.laneA;
+      ctx.fillRect(mapX + l * laneW, mapY, laneW, mapH);
+      label('lane ' + l + '  x=' + LANE_X[l], mapX + l * laneW + laneW / 2, mapY - 6, COLORS.dim, 8.5, 'center');
+    }
+    // z ruler
+    ctx.strokeStyle = COLORS.grid; ctx.lineWidth = 1;
+    for (let z = 0; z <= c.lengthWorld; z += 20) {
+      const y = Math.round(zToY(z)) + 0.5;
+      ctx.beginPath(); ctx.moveTo(mapX, y); ctx.lineTo(mapX + 3 * laneW, y); ctx.stroke();
+      label(String(z), mapX - 3, y, COLORS.dim, 8, 'right');
+    }
+    // chunk end
+    ctx.strokeStyle = '#4a5878'; ctx.setLineDash([3, 3]);
+    const yEnd = Math.round(zToY(c.lengthWorld)) + 0.5;
+    ctx.beginPath(); ctx.moveTo(mapX, yEnd); ctx.lineTo(mapX + 3 * laneW, yEnd); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // opening band (lane 1 must stay clear for the first SAFE_DISTANCE world units)
+    // the opening is the first SAFE_DISTANCE world units of the RUN; inside a chunk it
+    // always starts at local z = 0 and ends at SAFE_DISTANCE - startDist
+    const openA = 0;
+    const openB = Math.min(c.lengthWorld, SAFE_DISTANCE - c.startDist);
+    if (openB > openA) {
+      ctx.fillStyle = COLORS.opening;
+      ctx.fillRect(mapX + laneW, zToY(openA), laneW, (openB - openA) * scale);
+      ctx.strokeStyle = '#2f7a4f'; ctx.setLineDash([4, 3]);
+      ctx.strokeRect(mapX + laneW + 0.5, zToY(openA) + 0.5, laneW - 1, (openB - openA) * scale - 1);
+      ctx.setLineDash([]);
+      label('opening: lane 1 clear', mapX + laneW + 5, zToY(openA) + 9, '#63c78a', 8);
+    }
+
+    // env switches
+    for (const it of c.items) {
+      if (it.kind !== 'env') continue;
+      const y = zToY(it.z);
+      ctx.strokeStyle = COLORS.env; ctx.setLineDash([5, 3]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(mapX, y); ctx.lineTo(mapX + 3 * laneW, y); ctx.stroke();
+      ctx.setLineDash([]); ctx.lineWidth = 1;
+      label('env ' + it.env, mapX + 3 * laneW - 4, y - 7, COLORS.env, 8, 'right');
+    }
+
+    // ramps (wedges)
+    for (const it of c.items) {
+      if (it.kind !== 'ramp') continue;
+      const y0 = zToY(it.z - it.len / 2), y1 = zToY(it.z + it.len / 2);
+      const x0 = laneX(it.lane) - laneW / 2 + 5, x1 = laneX(it.lane) + laneW / 2 - 5;
+      ctx.fillStyle = COLORS.ramp;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); ctx.lineTo((x0 + x1) / 2, y1); ctx.closePath(); ctx.fill();
+      label('ramp', (x0 + x1) / 2, y0 + Math.min(10, (y1 - y0) / 2), '#10141c', 8, 'center', 'bold');
+    }
+
+    // trains
+    for (const it of c.items) {
+      if (it.kind !== 'train') continue;
+      const x0 = laneX(it.lane) - laneW / 2 + 4, w = laneW - 8;
+      const yBack = zToY(it.z - it.len / 2), yFront = zToY(it.z + it.len / 2);
+      const h = Math.max(6, yFront - yBack);
+      if (it.moving && it.travel > 0.01) {
+        // swept region (the lane is blocked for all of it) + the final body
+        const ySweep = zToY(it.z - it.len / 2 - it.travel);
+        ctx.fillStyle = 'rgba(90,74,122,0.28)';
+        ctx.fillRect(x0, ySweep, w, yBack - ySweep + h);
+        hatch(x0, ySweep, w, yBack - ySweep + h, 'rgba(160,140,210,0.35)', 6);
+        const yFinalBack = zToY(it.z - it.len / 2 - it.travel), yFinalFront = zToY(it.z + it.len / 2 - it.travel);
+        ctx.fillStyle = COLORS.moving; ctx.fillRect(x0, yFinalBack, w, Math.max(6, yFinalFront - yFinalBack));
+        hatch(x0, yFinalBack, w, Math.max(6, yFinalFront - yFinalBack), 'rgba(220,205,255,0.55)', 4);
+        ctx.strokeStyle = '#c9b6ff'; ctx.strokeRect(x0 + 0.5, yFinalBack + 0.5, w - 1, Math.max(6, yFinalFront - yFinalBack) - 1);
+        label(`M×${it.speed} −${it.travel.toFixed(0)}w`, x0 + w - 3, yFinalBack + 6, '#e7dcff', 7.5, 'right');
+      } else {
+        ctx.fillStyle = COLORS.train; ctx.fillRect(x0, yBack, w, h);
+        ctx.strokeStyle = COLORS.trainEdge; ctx.strokeRect(x0 + 0.5, yBack + 0.5, w - 1, h - 1);
+      }
+      const ty = (it.moving && it.travel > 0.01 ? zToY(it.z - it.travel) : yBack) + h / 2;
+      const name = shortModel(it.model);
+      let size = 8;
+      ctx.font = size + 'px ui-monospace, Menlo, monospace';
+      while (size > 5 && ctx.measureText(name).width > w - 6) { size -= 0.5; ctx.font = size + 'px ui-monospace, Menlo, monospace'; }
+      ctx.fillStyle = '#f2f6ff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(name, x0 + w / 2, ty);
+    }
+
+    // blockers
+    for (const it of c.items) {
+      if (it.kind !== 'blocker') continue;
+      const color = it.blocker === 'blocker_jump' ? COLORS.jump : it.blocker === 'blocker_roll' ? COLORS.roll : COLORS.standard;
+      const h = Math.max(5, 2.15 * scale);
+      const x0 = laneX(it.lane) - laneW / 2 + 6, w = laneW - 12;
+      const y = zToY(it.z) - h / 2;
+      ctx.fillStyle = color; ctx.fillRect(x0, y, w, h);
+      ctx.strokeStyle = '#0b0e14'; ctx.strokeRect(x0 + 0.5, y + 0.5, w - 1, h - 1);
+      label(it.blocker.replace('blocker_', '') + ' → ' + it.action, x0 + 3, y - 6, color, 8, 'left', 'bold');
+    }
+
+    // obstacles
+    for (const it of c.items) {
+      if (it.kind !== 'obstacle') continue;
+      const s = Math.max(6, 3 * scale);
+      const x = laneX(it.lane) - s / 2, y = zToY(it.z) - s / 2;
+      ctx.fillStyle = COLORS.obstacle; ctx.fillRect(x, y, s, s);
+      label(it.obstacle.slice(0, 4), x + s + 3, y + s / 2, COLORS.obstacle, 7.5);
+    }
+
+    // decoration (gates / pillars / signals)
+    for (const it of c.items) {
+      if (it.kind === 'gates') {
+        const y = zToY(it.z);
+        ctx.strokeStyle = COLORS.deco; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(mapX, y); ctx.lineTo(mapX + 3 * laneW, y); ctx.stroke();
+        ctx.lineWidth = 1;
+        label('gates (non-blocking)', mapX + 4, y + 7, COLORS.deco, 7.5);
+      } else if (it.kind === 'pillar') {
+        const y = zToY(it.z);
+        ctx.fillStyle = COLORS.deco;
+        ctx.fillRect(laneX(0) + laneW / 2 - 3, y - 3, 6, 6);
+        ctx.fillRect(laneX(1) + laneW / 2 - 3, y - 3, 6, 6);
+        label('pillars', laneX(1) + laneW / 2 + 6, y, COLORS.deco, 7.5);
+      } else if (it.kind === 'signal') {
+        const x = xToPx(it.x), y = zToY(it.z);
+        ctx.strokeStyle = '#ffe66d'; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.stroke();
+        label('signal', x + 6, y, '#ffe66d', 7.5);
+      }
+    }
+
+    // coins
+    for (const it of c.items) {
+      if (it.kind !== 'coin') continue;
+      const x = xToPx(it.x), y = zToY(it.moving ? it.z - (it.travel || 0) : it.z);
+      const onRoof = it.y >= LEVEL_INFO.roofYWorld - 2;
+      const high = it.y > 8.6;
+      ctx.fillStyle = high ? COLORS.coinArc : onRoof ? COLORS.coinRoof : COLORS.coin;
+      ctx.beginPath(); ctx.arc(x, y, high ? 1.4 : 1.9, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // pickups
+    for (const it of c.items) {
+      if (it.kind !== 'pickup') continue;
+      const x = xToPx(it.x), y = zToY(it.moving ? it.z - (it.travel || 0) : it.z);
+      const s = 6;
+      ctx.fillStyle = PICKUP_COLOR[it.type] || COLORS.pickup;
+      ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + s, y); ctx.lineTo(x, y + s); ctx.lineTo(x - s, y); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#0b0e14'; ctx.stroke();
+      ctx.font = '8px ui-monospace, Menlo, monospace';
+      const tw = ctx.measureText(it.type).width;
+      ctx.fillStyle = 'rgba(11,14,20,0.82)';
+      ctx.fillRect(x + s + 1, y - 5, tw + 4, 10);
+      label(it.type, x + s + 3, y, PICKUP_COLOR[it.type] || COLORS.pickup, 8);
+    }
+
+    // lane borders
+    ctx.strokeStyle = '#2c3852';
+    for (let l = 0; l <= 3; l++) {
+      const x = Math.round(mapX + l * laneW) + 0.5;
+      ctx.beginPath(); ctx.moveTo(x, mapY); ctx.lineTo(x, mapY + mapH); ctx.stroke();
+    }
+  });
+
+  // legend
+  const ly = H - LEGEND + 14;
+  let lx = 10;
+  const legendItem = (drawFn, text, w) => { drawFn(lx, ly); label(text, lx + w + 5, ly, COLORS.dim, 9.5); lx += w + 14 + ctx.measureText(text).width; };
+  legendItem((x, y) => { ctx.fillStyle = COLORS.train; ctx.fillRect(x, y - 6, 26, 12); ctx.strokeStyle = COLORS.trainEdge; ctx.strokeRect(x + .5, y - 5.5, 25, 11); }, 'train (model name)', 26);
+  legendItem((x, y) => { ctx.fillStyle = COLORS.moving; ctx.fillRect(x, y - 6, 26, 12); hatch(x, y - 6, 26, 12, 'rgba(220,205,255,0.55)', 4); }, 'oncoming train (hatched = swept)', 26);
+  legendItem((x, y) => { ctx.fillStyle = COLORS.jump; ctx.fillRect(x, y - 4, 18, 8); }, 'blocker_jump', 18);
+  legendItem((x, y) => { ctx.fillStyle = COLORS.roll; ctx.fillRect(x, y - 4, 18, 8); }, 'blocker_roll', 18);
+  legendItem((x, y) => { ctx.fillStyle = COLORS.standard; ctx.fillRect(x, y - 4, 18, 8); }, 'blocker_standard', 18);
+  legendItem((x, y) => { ctx.fillStyle = COLORS.ramp; ctx.beginPath(); ctx.moveTo(x, y - 6); ctx.lineTo(x + 14, y - 6); ctx.lineTo(x + 7, y + 7); ctx.closePath(); ctx.fill(); }, 'ramp', 14);
+  legendItem((x, y) => { ctx.fillStyle = COLORS.coin; ctx.beginPath(); ctx.arc(x + 4, y, 2.2, 0, 7); ctx.fill(); }, 'coin (orange = roof, pale = jump arc)', 8);
+  legendItem((x, y) => { ctx.fillStyle = COLORS.pickup; ctx.beginPath(); ctx.moveTo(x + 6, y - 6); ctx.lineTo(x + 12, y); ctx.lineTo(x + 6, y + 6); ctx.lineTo(x, y); ctx.closePath(); ctx.fill(); }, 'pickup', 12);
+  legendItem((x, y) => { ctx.fillStyle = COLORS.obstacle; ctx.fillRect(x, y - 5, 10, 10); }, 'obstacle', 10);
+  legendItem((x, y) => { ctx.fillStyle = COLORS.opening; ctx.fillRect(x, y - 6, 16, 12); }, 'opening (lane 1 clear)', 16);
+  label(`scale ${scale.toFixed(2)} px/world · train len ${LEVEL_INFO.trainLenWorld} world · validator step ${TUNING.step} world · all chunks validated with the previous chunk's overhang`,
+    10, H - 10, COLORS.dim, 9);
+
+  window.__levelMap = {
+    chunks: chunks.map(c => ({ index: c.index, name: c.name, variant: c.variant, ok: c.validation.ok, items: c.items.length, stats: c.stats })),
+    scale,
+  };
+}
+
+resize();
+</script>
+</body>
+</html>

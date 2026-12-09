@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save me! 3D backdrop test</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1a1436; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #labels, #hud { position: fixed; inset: 0; pointer-events: none; color: #fff;
+    font: 12px/1.25 ui-monospace, Menlo, monospace; text-shadow: 0 1px 2px #000; }
+  #labels div { position: absolute; top: 6px; transform: translateX(-50%); white-space: nowrap; }
+  #hud { inset: auto auto 8px 8px; white-space: pre; color: #9fe; }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="labels"></div>
+<div id="hud"></div>
+<script type="module">
+// Full-screen test of app/src/saveme3d.js.
+//
+//   saveme3d-test.html                     the real composition (guard + dog, left third)
+//   ?flip=0                                same sheet with flipY = false (wrong orientation)
+//   ?gclip=Guard_whistle&gtime=0.4&gloop=1  override the guard's clip / held time / loop
+//   ?dclip=Dog_landing&dtime=0.1&dyaw=-0.4 same for the dog
+//   ?mode=sheet&who=guard&cells=Guard_run@0,Guard_whistle@0.5   pose contact sheet
+import * as THREE from 'three'
+import { createSaveMe3D, buildSaveMeActor, SAVE_ME_ACTORS, SAVE_ME_ATLAS } from './src/saveme3d.js'
+import { tex, texReady } from './src/assets.js'
+
+const q = new URLSearchParams(location.search)
+const canvas = document.getElementById('scene')
+const labels = document.getElementById('labels')
+const hud = document.getElementById('hud')
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+renderer.setSize(window.innerWidth, window.innerHeight)
+
+async function ownAtlas(flipY) {
+  const t = await new THREE.TextureLoader().loadAsync('./game/' + SAVE_ME_ATLAS)
+  t.flipY = flipY; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true
+  return t
+}
+
+async function sheet() {
+  const who = q.get('who') || 'guard'
+  const cells = (q.get('cells') || '').split(',').filter(Boolean).map(s => {
+    const [clip, t] = s.split('@')
+    return { clip, time: Number(t || 0) }
+  })
+  const yaw = Number(q.get('yaw') || 0)
+  const gap = Number(q.get('gap') || 2.6)
+  const atlas = await ownAtlas(q.get('flip') === '1')
+  const over = {}
+  if (q.has('anim')) over.anim = q.get('anim')
+  if (q.has('table')) over.table = q.get('table')
+  const scene = new THREE.Scene()
+  scene.background = new THREE.Color(q.get('bg') || '#6b6b78')
+  const cam = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 200)
+  const rowW = cells.length * gap * 1.06
+  const visH = rowW / cam.aspect
+  const dist = visH / (2 * Math.tan(THREE.MathUtils.degToRad(15)))
+  const camY = Number(q.get('camy') || (who === 'dog' ? 0.75 : 1.7))
+  const lookY = Number(q.get('looky') || (who === 'dog' ? 0.55 : 1.3))
+  cam.position.set(0, camY, dist)
+  cam.lookAt(0, lookY, 0)
+  const pxPerUnit = window.innerWidth / (visH * cam.aspect)
+  const actors = []
+  for (const [i, c] of cells.entries()) {
+    const a = await buildSaveMeActor(SAVE_ME_ACTORS[who], atlas, { ...over, clip: c.clip, time: c.time, loop: false })
+    const x = (i - (cells.length - 1) / 2) * gap
+    a.body.position.set(x, 0, 0)
+    a.body.rotation.y = yaw
+    scene.add(a.rig); scene.add(a.body)
+    a.update(0)
+    actors.push(a)
+    const d = document.createElement('div')
+    d.textContent = `${c.clip}@${c.time}`
+    d.style.left = (window.innerWidth / 2 + x * pxPerUnit) + 'px'
+    labels.appendChild(d)
+  }
+  hud.textContent = `sheet ${who}  yaw=${yaw}  ${cells.length} cells`
+  const draw = () => renderer.render(scene, cam)
+  draw()
+  window.__sheet = { scene, cam, actors, draw }
+  window.__saveme = { scene, camera: cam, update: () => {}, resize: () => {}, dispose: () => {} }
+  // keep it alive so a second frame can be captured after the animation settles
+  let n = 0
+  const loop = () => { for (const a of actors) a.update(0); draw(); if (++n < 4) requestAnimationFrame(loop) }
+  requestAnimationFrame(loop)
+}
+
+async function main() {
+  const debug = {}
+  const num = (k, d) => (q.has(k) ? Number(q.get(k)) : d)
+  // ?chrome=1 previews what main.js puts on top: the .fl-dim overlay (rgba(4,8,24,.55)) and the
+  // centred 390x300 notepad panel, so the composition can be judged against them.
+  if (q.get('chrome') === '1') {
+    const d = document.createElement('div')
+    d.style.cssText = 'position:fixed;inset:0;background:rgba(4,8,24,.55);display:grid;place-items:center;pointer-events:none'
+    const p = document.createElement('div')
+    p.style.cssText = 'width:min(390px,92vw);height:300px;background:#f4f1ea;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.5)'
+    d.appendChild(p)
+    document.body.appendChild(d)
+  }
+  window.__renderer = renderer
+  if (q.has('gclip')) debug.guard = { clip: q.get('gclip'), time: num('gtime', 0), loop: q.get('gloop') === '1', rate: num('grate', 1) }
+  if (q.has('dclip')) debug.dog = { clip: q.get('dclip'), time: num('dtime', 0), loop: q.get('dloop') === '1', rate: num('drate', 1) }
+  if (q.has('gsway')) debug.guard = { ...debug.guard, sway: { from: num('gsway', 0), to: num('gsway2', 0), speed: num('gspeed', 2) } }
+  if (q.has('dsway')) debug.dog = { ...debug.dog, sway: { from: num('dsway', 0), to: num('dsway2', 0), speed: num('dspeed', 2) } }
+  if (q.has('gyaw')) debug.guard = { ...debug.guard, yaw: num('gyaw', 0) }
+  if (q.has('dyaw')) debug.dog = { ...debug.dog, yaw: num('dyaw', 0) }
+  if (q.has('gscale')) debug.guard = { ...debug.guard, scale: num('gscale', 1) }
+  if (q.has('dscale')) debug.dog = { ...debug.dog, scale: num('dscale', 1) }
+  if (q.has('flip')) debug.flipY = q.get('flip') !== '0'
+  window.__mod = { createSaveMe3D }
+  const sm = await createSaveMe3D({ renderer, debug })
+  window.__saveme = sm
+  const info = `guard ${sm.actors.guard.clip.name} ${sm.actors.guard.clip.duration.toFixed(2)}s  h=${sm.actors.guard.height.toFixed(2)}` +
+    `  dog ${sm.actors.dog.clip.name} ${sm.actors.dog.clip.duration.toFixed(2)}s  h=${sm.actors.dog.height.toFixed(2)}`
+  hud.textContent = q.get('hud') === '0' ? '' : info
+  let last = performance.now()
+  const frozen = q.has('freeze') ? Number(q.get('freeze')) : null
+  if (frozen !== null) for (let i = 0; i < 60; i++) sm.update(frozen / 60)
+  const frame = now => {
+    const dt = Math.min(0.05, (now - last) / 1000)
+    last = now
+    // read window.__saveme every frame so a dispose()+createSaveMe3D() round trip can be checked
+    const cur = window.__saveme
+    if (frozen === null) cur.update(dt)
+    renderer.render(cur.scene, cur.camera)
+    requestAnimationFrame(frame)
+  }
+  requestAnimationFrame(frame)
+  window.addEventListener('resize', () => {
+    renderer.setSize(window.innerWidth, window.innerHeight)
+    window.__saveme.resize(window.innerWidth, window.innerHeight)
+  })
+}
+
+try {
+  if (q.get('mode') === 'sheet') await sheet(); else await main()
+} catch (e) {
+  hud.textContent = 'ERROR ' + (e && e.stack || e)
+  console.error(e)
+  window.__error = String(e && e.stack || e)
+}
+</script>
+</body>
+</html>

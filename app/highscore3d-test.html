@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>highscore3d test</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #hud { position: fixed; left: 8px; top: 8px; font: 12px/1.4 monospace; color: #fff; background: rgba(0,0,0,.45);
+         padding: 6px 8px; border-radius: 4px; white-space: pre; pointer-events: none; }
+</style></head>
+<body>
+<div id="hud">loading…</div>
+<script type="module">
+// Standalone harness for src/highscore3d.js - builds the splash scene and renders it full screen.
+//   ?t=0.3        freeze the animation (and the speed lines) at that time, for screenshots
+//   ?clip=run     animation clip (default 'run_HighScore_main', the clip the original plays here)
+//   ?yaw=6        extra degrees the runner turns towards the camera
+//   ?phase=1.54   clip time of the first frame; ?fit=union fits the whole cycle instead
+//   ?shade=0.3    key-light shading amount
+//   ?facing=right mirror the whole splash (runner runs to the right)
+//   ?streaks=0 / ?shadow=0 / ?background=0   switch parts off
+//   ?rate=1.2     animation rate
+import * as THREE from 'three'
+import { loadAssets } from '/src/assets.js'
+import { createHighscore3D } from '/src/highscore3d.js'
+
+const q = new URLSearchParams(location.search)
+const num = k => (q.has(k) ? +q.get(k) : undefined)
+const bool = (k, d) => (q.has(k) ? q.get(k) !== '0' : d)
+const hud = document.getElementById('hud')
+
+const assets = await loadAssets()
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+renderer.setPixelRatio(1)
+renderer.setSize(innerWidth, innerHeight)
+document.body.appendChild(renderer.domElement)
+
+const opts = {
+  clip: q.get('clip') || 'run_HighScore_main',
+  jakeYaw: num('yaw') ?? 6,
+  shade: num('shade') ?? 0.4,
+  phase: num('phase') ?? 1.54,
+  fit: q.get('fit') || 'phase',
+  rate: num('rate') ?? 1,
+  facing: q.get('facing') || 'left',
+  streaks: bool('streaks', true),
+  shadow: bool('shadow', true),
+  background: bool('background', true),
+  streakDirection: q.get('dir') || 'recede',
+  jakeHeight: num('jh') ?? 1,
+  jakeCenterX: num('jx') ?? null,
+  jakeFeetY: num('jy') ?? null,
+}
+const hs = await createHighscore3D({ assets, renderer, ...opts })
+const frozen = q.has('t')
+if (frozen) hs.setTime(+q.get('t'))
+
+addEventListener('resize', () => {
+  renderer.setSize(innerWidth, innerHeight)
+  hs.resize(innerWidth, innerHeight)
+})
+
+let last = performance.now()
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000)
+  last = now
+  if (!frozen) hs.update(dt)
+  renderer.render(hs.scene, hs.camera)
+  requestAnimationFrame(loop)
+}
+requestAnimationFrame(loop)
+
+hud.textContent = JSON.stringify(hs.info, null, 1)
+if (q.get('hud') === '0') hud.style.display = 'none'
+window.__hs = hs
+window.__hsReady = true
+</script>
+</body></html>

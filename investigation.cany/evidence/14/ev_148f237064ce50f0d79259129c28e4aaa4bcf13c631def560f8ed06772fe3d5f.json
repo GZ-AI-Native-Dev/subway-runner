@@ -1,0 +1,157 @@
+{
+  "id": "ev_148f237064ce50f0d79259129c28e4aaa4bcf13c631def560f8ed06772fe3d5f",
+  "subject": {
+    "kind": "website",
+    "name": "http://127.0.0.1:50368/en/car"
+  },
+  "operation": "web_site_capture",
+  "params": {
+    "include_html": false,
+    "max_height": 12000,
+    "noise_pass": false,
+    "visitor_view": true,
+    "widths": [
+      1440,
+      768,
+      390
+    ]
+  },
+  "result": {
+    "counts": {
+      "forms": 0,
+      "headings": 0,
+      "images": 0,
+      "links": 0,
+      "outline": 10
+    },
+    "design": {
+      "backgrounds": [
+        {
+          "count": 10,
+          "value": "#efefef"
+        }
+      ],
+      "font_sizes": [
+        {
+          "count": 17,
+          "value": "16px"
+        },
+        {
+          "count": 13,
+          "value": "13.3333px"
+        }
+      ],
+      "font_weights": [
+        {
+          "count": 30,
+          "value": "400"
+        }
+      ],
+      "fonts": [
+        {
+          "count": 17,
+          "value": "\"PingFang SC\""
+        },
+        {
+          "count": 13,
+          "value": "Arial"
+        }
+      ],
+      "max_widths": [],
+      "radii": [],
+      "shadows": [],
+      "spacing": [
+        {
+          "count": 20,
+          "value": "1px"
+        },
+        {
+          "count": 20,
+          "value": "6px"
+        },
+        {
+          "count": 2,
+          "value": "8px"
+        }
+      ],
+      "text_colors": [
+        {
+          "count": 30,
+          "value": "#000000"
+        }
+      ]
+    },
+    "files": [
+      "README.md",
+      "capture.json"
+    ],
+    "html_bytes": 0,
+    "output_directory": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/checks/round-0/routes/en-car",
+    "screenshots": [
+      {
+        "css_width": 1440,
+        "cut": false,
+        "file": "screenshot-1440.png",
+        "height": 900,
+        "sha256": "1b05565656056c1c86e4f8898722d6a9d60f583a7cde8cb920c0601260a94eb0",
+        "width": 1440
+      },
+      {
+        "css_width": 768,
+        "cut": false,
+        "file": "screenshot-768.png",
+        "height": 900,
+        "sha256": "4b7bc9e37be2a0b715b5da451ed9cadaaf58bf4ff8b6cf980c5ca626d8bfe5ca",
+        "width": 768
+      },
+      {
+        "css_width": 390,
+        "cut": false,
+        "file": "screenshot-390.png",
+        "height": 900,
+        "sha256": "1223e9411b8ffb0a4ec3ab284b54951bcbaae9ec06a9c216b505ed71f4387f86",
+        "width": 390
+      }
+    ],
+    "sign_in_page": false,
+    "signed_in": false,
+    "signed_in_site": null,
+    "title": "Subway Runner",
+    "url": "http://127.0.0.1:50368/en/car"
+  },
+  "summary": "Captured http://127.0.0.1:50368/en/car: 3 screenshot(s), 10 outline items, 0 headings, 0 images, 0 links, 0 forms → /Users/mac/Downloads/出海小游戏插件/subway-surfers-game/checks/round-0/routes/en-car.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "one_state",
+      "message": "One state of the page: menus, dialogs and content behind interactions are not opened."
+    },
+    {
+      "code": "visitor_view",
+      "message": "Clean room: only what a visitor sees was kept (screenshots, visible text, measured layout and styles); not the page's HTML, CSS rules, scripts, requests or errors."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "http://127.0.0.1:50368/en/car"
+    },
+    {
+      "kind": "path",
+      "value": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/checks/round-0/routes/en-car"
+    }
+  ],
+  "links": []
+}
