@@ -11,6 +11,20 @@
   --font: "Arial Rounded MT Bold", ui-rounded, "Nunito", "Trebuchet MS", "Verdana", system-ui, sans-serif;
 }
 
+/* ---- ATLAS TRUTH REGISTRY (do not dead-code these) ----
+   These elements get their pixels from this file via var(--ui-atlas), NOT from the JS
+   sprite()/stretch()/icon() helpers. A cleanup pass that looks for "unused" rules must
+   keep all of them: main.js builds the bare element and leaves the look to CSS here.
+     .fl-notepad            – torn-paper sheet (me / toprun / shop screens)
+     .fl-av                 – the small avatar chip on every score row
+     .fl-sq .atlas-icon     – the board/outfit icon (CSS mask OVERRIDES the JS icon() draw)
+     .fl-set-ico::before/after – blue tile + white glyph in the settings list
+     .fl-close              – the red X on the settings panel corner
+     .fl-me-tab(.menu)      – the 4 tab buttons under the ME sheet; .menu picks the grey frame
+     .fl-boost-back         – the grey Menu button under the Boosts list
+   The only place JS and CSS both paint the same pixels is .fl-sq .atlas-icon: the JS icon()
+   call was removed so the CSS mask is the single source of truth. */
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { height: 100%; overflow: hidden; background: var(--ink); }
 body { font-family: var(--font); -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }

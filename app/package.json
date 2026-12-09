@@ -6,7 +6,9 @@
   "description": "A 3D endless-runner subway game in Three.js.",
   "scripts": {
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node tools/flow-shots.mjs",
+    "test:update-golden": "node tools/flow-shots.mjs --update-golden"
   },
   "dependencies": {
     "three": "^0.169.0"

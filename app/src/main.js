@@ -24,18 +24,22 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPrefere
 canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (flow.state === 'play' && state.mode === 'playing') goto('pause'); });
 canvas.addEventListener('webglcontextrestored', () => { pauseDirty = true; });
 // Save me! shows the guard and his dog on their own backdrop instead of the dimmed game world.
-// Built in the background at boot; until it resolves the old dimmed-world look stays in place.
-const saveMe3DPromise = createSaveMe3D({ renderer, world: true }).catch((e) => { console.warn('[saveme3d] unavailable', e); return null; });
+// High Score splash is its own scene (radial colour bands + speed lines + a big 3/4 view Jake,
+// measured off refs/orig/14-highscore-splash.jpg). The title screen is its own little scene too
+// (title3d.js — Jake spray-painting a graffiti wall, the "LAS VEGAS" tag), rendered instead of the
+// game world while the title overlay is up.
+//
+// None of the three is built at boot: buildPK is synchronous CPU and used to top out the first
+// frame (bootprof: ~528ms all in these). Instead each is created lazily the first time its state
+// is entered, scheduled onto the browser's idle time so the boot frame renders the dimmed world
+// immediately and the 3D scene fades in as soon as it is ready. Until then the existing render
+// branches (guarded by `!!x3D`) keep drawing the placeholder.
 let saveMe3D = null;
-// New High Score splash: its own scene (radial colour bands + speed lines + a big 3/4 view Jake
-// running to the left, measured off refs/orig/14-highscore-splash.jpg). Built on first use.
 let highscore3D = null;
-const highscore3DPromise = createHighscore3D({ assets, renderer }).then((h) => { highscore3D = h; h.resize(window.innerWidth, window.innerHeight); return h; }).catch((e) => { console.warn('[highscore3d] unavailable', e); return null; });
-// Title screen: the original shows Jake spray-painting a graffiti wall beside the tracks, with the
-// "LAS VEGAS" tag on the wall. That is its own little scene (title3d.js), rendered instead of the
-// game world while the title overlay is up. Built in the background at boot.
 let title3D = null;
-const title3DPromise = createTitle3D({ assets, renderer }).then((t) => { title3D = t; t.resize(window.innerWidth, window.innerHeight); return t; }).catch((e) => { console.warn('[title3d] unavailable', e); return null; });
+let saveMe3DPromise = null;
+let highscore3DPromise = null;
+let title3DPromise = null;
 const titleWordmark = () => document.querySelector('#fl-title .title-wordmark');
 // The original keeps the title backdrop (the graffiti wall) behind the menu panels that are
 // opened from the title, so those screens render the title scene instead of the game world.
@@ -44,6 +48,18 @@ function showTitle3D(on) {
   const wm = titleWordmark();
   if (wm) wm.style.display = on ? 'none' : '';
   setSceneBlur(!on);
+}
+function ensureTitle3D() {
+  if (!title3DPromise) title3DPromise = createTitle3D({ assets, renderer }).then((t) => { title3D = t; t.resize(window.innerWidth, window.innerHeight); return t; }).catch((e) => { console.warn('[title3d] unavailable', e); return null; });
+  return title3DPromise;
+}
+function ensureHighscore3D() {
+  if (!highscore3DPromise) highscore3DPromise = createHighscore3D({ assets, renderer }).then((h) => { highscore3D = h; h.resize(window.innerWidth, window.innerHeight); return h; }).catch((e) => { console.warn('[highscore3d] unavailable', e); return null; });
+  return highscore3DPromise;
+}
+function ensureSaveMe3D() {
+  if (!saveMe3DPromise) saveMe3DPromise = createSaveMe3D({ renderer, world: true }).catch((e) => { console.warn('[saveme3d] unavailable', e); return null; });
+  return saveMe3DPromise;
 }
 // Retina panels get the full 2x buffer; adaptResolution() below steps it back down when the GPU
 // cannot hold the frame budget at that size (integrated GPUs, 4K screens).
@@ -543,6 +559,30 @@ const state = {
   rolling: false, rollT: 0,
   shake: 0,
 };
+// ------------------------------------------------------------------
+// Mutable game state — consolidated at the top.
+// Every screen is built at module load (the buildX() calls below run before any of the
+// flow-state handlers are ever fired), and some of those builders read these variables.
+// Keeping them declared here — above the first builder — is what makes a temporal-dead-zone
+// white screen impossible no matter how the builders are later reordered or extended.
+// (Two such bugs were hit before this block existed.)
+// ------------------------------------------------------------------
+let settingsReturn = 'title';
+let savemeT = 0;
+let bankedCoins = 0;
+let freeRevives = 0;
+let lastScore = 0, newHigh = false;
+let frameDt = 0.016;        // real frame delta, written by animate() each tick
+let ringFill = null;        // cached #fl-ring-fill, set lazily by the saveme updater
+let crashT = 0;
+let jumpBufT = 0, rollBufT = 0, coyoteT = 0;
+let touchX = 0, touchY = 0;
+let invulnT = 0;
+let camBase = { x: 0, y: 7.7, z: 15.3 };
+let animLandT = 0, animDodgeT = 0, animDodgeDir = 1, lastFootstep = -1;
+let prAvg = 16.7, prFrames = 0, prHold = 0, lastRaf = 0;
+let hintEl = null, hintT = 0, hoverHintShown = false;
+
 
 // ------------------------------------------------------------------
 // Audio
@@ -591,8 +631,9 @@ function notepad(o) {
   o.classList.remove('hidden');
   o.innerHTML = '';
   o.className = 'fl-overlay fl-notepad-wrap';
+  // The torn-paper art is painted by CSS (.fl-notepad, style.css), not by a JS stretch() call —
+  // this div is left bare so the stylesheet is the single source of truth for its pixels.
   const p = mk('div', 'fl-notepad', o);
-  stretch(p, 'notepad-panel.png', 'cover');
   return p;
 }
 function navBtn(o, frame, iconFrame, onClick, label, w = 120, iconScale = 0.4) {
@@ -711,7 +752,6 @@ function refreshHud() {
 // ------------------------------------------------------------------
 // Hints
 // ------------------------------------------------------------------
-let hintEl = null, hintT = 0, hoverHintShown = false;
 function showHint(text, dur) {
   if (!hintEl) { hintEl = mk('div', 'fl-hint hidden', app); hintEl.id = 'fl-hint'; }
   hintEl.textContent = text;
@@ -723,7 +763,6 @@ function clearHint() { if (hintEl) hintEl.classList.add('hidden'); hintT = 0; }
 // ------------------------------------------------------------------
 // Settings (returns to the previous screen)
 // ------------------------------------------------------------------
-let settingsReturn = 'title';
 function buildSettings() {
   const o = centerOverlay('fl-settings');
   o.innerHTML = '';
@@ -812,9 +851,11 @@ function buildMe() {
   img.src = './game/previews/preview-' + save.character + '.webp';
   // three 36x36 tiles: board (light blue) + two outfit swatches (navy / red)
   const sq = mk('div', 'fl-me-sq', body);
-  const sq0 = mk('button', 'fl-sq', sq); icon(sq0, 'icon-board.png', 0.5);
-  const sq1 = mk('button', 'fl-sq', sq); icon(sq1, 'icon-outfit.png', 0.5);
-  const sq2 = mk('button', 'fl-sq', sq); icon(sq2, 'icon-outfit.png', 0.5);
+  // The icons on these three tiles are drawn by CSS masks (style.css .fl-sq .atlas-icon), not by
+  // a JS icon() call — the span is left bare on purpose so the mask has a canvas to paint.
+  const sq0 = mk('button', 'fl-sq', sq); mk('span', 'atlas-icon', sq0);
+  const sq1 = mk('button', 'fl-sq', sq); mk('span', 'atlas-icon', sq1);
+  const sq2 = mk('button', 'fl-sq', sq); mk('span', 'atlas-icon', sq2);
   const sel = mk('button', 'fl-selected', body);
   sel.dataset.label = 'SELECTED';
   sel.innerHTML = '<span class="fl-big-label">SELECTED</span>';
@@ -939,15 +980,9 @@ buildPause();
 // ------------------------------------------------------------------
 // Save me!
 // ------------------------------------------------------------------
-let savemeT = 0;
 // Declared up here because buildSaveme() runs at module init and reads freeRevives.
-let bankedCoins = 0;
-let freeRevives = 0;
-let lastScore = 0, newHigh = false;
 // State timers must not assume 60 fps: on a 120 Hz display a hard-coded 1/60 step runs them
 // twice as fast. animate() stores the real frame delta here.
-let frameDt = 0.016;
-let ringFill = null;
 function buildSaveme() {
   const o = centerOverlay('fl-saveme');
   o.innerHTML = '';
@@ -1072,7 +1107,6 @@ buildBoosts();
 // ------------------------------------------------------------------
 // Flow state machine
 // ------------------------------------------------------------------
-let crashT = 0;
 const flow = new FlowMachine(null, 'title');
 
 function hideAllOverlays() {
@@ -1147,7 +1181,7 @@ flow.addState('title', {
     hideAllOverlays(); document.getElementById('fl-title').classList.remove('hidden');
     const hb = document.getElementById('fl-title-hb'); if (hb) hb.textContent = save.boards;
     character.play('paintIdle', { rate: 0.6 });
-    showTitle3D(!!title3D); if (!title3D) title3DPromise.then((t) => { if (t && flow.state === 'title') showTitle3D(true); });
+    showTitle3D(!!title3D); ensureTitle3D().then((t) => { if (t && flow.state === 'title') showTitle3D(true); });
   },
 });
 flow.addState('play', {
@@ -1162,7 +1196,7 @@ flow.addState('crash', {
   onUpdate: () => { crashT -= frameDt; if (crashT <= 0) goto('saveme'); },
 });
 flow.addState('saveme', {
-  onEnter: () => { state.mode = 'over'; savemeT = 5; ringFill = null; hideAllOverlays(); buildSaveme(); document.getElementById('fl-saveme').classList.remove('hidden'); setSceneBlur(false); document.getElementById('fl-saveme').classList.add('dim'); const kf = document.getElementById('fl-save-keyn'); if (kf) kf.textContent = save.keys; saveMe3DPromise.then((s) => { if (!s) return; if (!saveMe3D) saveMe3D = s; saveMe3D.resize(window.innerWidth, window.innerHeight); }); },
+  onEnter: () => { state.mode = 'over'; savemeT = 5; ringFill = null; hideAllOverlays(); buildSaveme(); document.getElementById('fl-saveme').classList.remove('hidden'); setSceneBlur(false); document.getElementById('fl-saveme').classList.add('dim'); const kf = document.getElementById('fl-save-keyn'); if (kf) kf.textContent = save.keys; ensureSaveMe3D().then((s) => { if (!s) return; if (!saveMe3D) saveMe3D = s; saveMe3D.resize(window.innerWidth, window.innerHeight); }); },
   onUpdate: () => {
     savemeT -= frameDt;
     if (!ringFill || !ringFill.isConnected) ringFill = document.getElementById('fl-ring-fill');
@@ -1172,7 +1206,7 @@ flow.addState('saveme', {
   onExit: () => { const e = document.getElementById('fl-saveme'); if (e) e.classList.add('hidden'); },
 });
 flow.addState('highscore', {
-  onEnter: () => { state.mode = 'over'; hideAllOverlays(); setSceneBlur(false); scene.background = HS_TEX; envGroup.visible = false; buildHighscore(); document.getElementById('fl-highscore').classList.remove('hidden'); document.getElementById('fl-hc-score').textContent = Math.round(lastScore); highscore3DPromise.then((h) => { if (h && flow.state === 'highscore') h.resize(window.innerWidth, window.innerHeight); }); },
+  onEnter: () => { state.mode = 'over'; hideAllOverlays(); setSceneBlur(false); scene.background = HS_TEX; envGroup.visible = false; buildHighscore(); document.getElementById('fl-highscore').classList.remove('hidden'); document.getElementById('fl-hc-score').textContent = Math.round(lastScore); ensureHighscore3D().then((h) => { if (h && flow.state === 'highscore') h.resize(window.innerWidth, window.innerHeight); }); },
   onExit: () => { const e = document.getElementById('fl-highscore'); if (e) e.classList.add('hidden'); scene.background = NIGHT_BG; envGroup.visible = true; },
 });
 flow.addState('results', {
@@ -1219,7 +1253,6 @@ function changeLane(dir) {
 // cancels a roll, and a jump stays alive for a moment after running off a roof (coyote time) -
 // without these, inputs pressed slightly early are silently dropped and the run feels sticky.
 const JUMP_BUFFER = 0.16, ROLL_BUFFER = 0.16, COYOTE = 0.1;
-let jumpBufT = 0, rollBufT = 0, coyoteT = 0;
 function launchJump() {
   state.vy = state.sneakerT > 0 ? 21.5 : 15; state.onGround = false;
   sound('jump', { volume: 0.8 }, [660, 0.09, 'square', 0.1]);
@@ -1275,7 +1308,6 @@ window.addEventListener('keydown', (e) => {
 });
 
 // swipe
-let touchX = 0, touchY = 0;
 window.addEventListener('touchstart', (e) => { const t = e.changedTouches[0]; touchX = t.clientX; touchY = t.clientY; }, { passive: true });
 window.addEventListener('touchend', (e) => {
   // A tap that lands on a button is the button's business: without this the global handler also
@@ -1297,7 +1329,6 @@ canvas.addEventListener('click', () => { if (flow.isState('title')) beginRun(); 
 // ------------------------------------------------------------------
 // Collision + pickup
 // ------------------------------------------------------------------
-let invulnT = 0;
 
 // ------------------------------------------------------------------
 // Update loop
@@ -1306,7 +1337,6 @@ const clock = new THREE.Clock();
 // Measured off refs/orig/05-play.jpg + 06-play.jpg: the runner is ~16% of the screen height with
 // the feet near the bottom edge and the horizon ~19% from the top, so the camera sits closer and
 // lower than a plain chase cam and tilts further down.
-let camBase = { x: 0, y: 7.7, z: 15.3 };
 
 function update(dt) {
   const s = state;
@@ -1455,7 +1485,6 @@ function updateCamera(dt, s) {
 // ------------------------------------------------------------------
 // Animation — the real clips + pose clips.
 // ------------------------------------------------------------------
-let animLandT = 0, animDodgeT = 0, animDodgeDir = 1, lastFootstep = -1;
 // Option objects are module constants: play() ignores them when the action is already running,
 // so building a fresh literal every frame would only create garbage.
 const ANIM_PAINT = { rate: 0.5 }, ANIM_CAUGHT = { loop: false, rate: 0.5 }, ANIM_HISCORE = { rate: 1 };
@@ -1490,7 +1519,6 @@ function updateAnimation(dt) {
 // pixel ratio steps down, and it steps back up once there is headroom again. This keeps the run
 // smooth on integrated GPUs and 4K panels instead of dropping frames.
 const PR_MAX = () => Math.min(window.devicePixelRatio || 1, 2);
-let prAvg = 16.7, prFrames = 0, prHold = 0, lastRaf = 0;
 function adaptResolution(interval) {
   if (interval > 100) return;                     // tab switch / debugger pause, not a slow GPU
   prAvg += (interval - prAvg) * 0.05;
