@@ -1,0 +1,45 @@
+{
+  "id": "ev_d4891fb91f1b107f8648b9cceccefbe4d28381c39ccc07a2db11b06d68f5a956",
+  "subject": {
+    "kind": "website",
+    "name": "http://127.0.0.1:57770/"
+  },
+  "operation": "web_page_states_capture",
+  "params": {
+    "max_states": 8,
+    "width": 390
+  },
+  "result": {
+    "folder": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/checks/round-0/states-390",
+    "found": 0,
+    "states": [],
+    "url": "http://127.0.0.1:57770/"
+  },
+  "summary": "http://127.0.0.1:57770/ has no menus, pop-ups, tabs or collapsed sections to open.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "first_controls",
+      "message": "Only the first controls found are opened, one at a time; menus inside menus and hover-only menus are not."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 0,
+    "total": 0
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "http://127.0.0.1:57770/"
+    }
+  ],
+  "links": []
+}

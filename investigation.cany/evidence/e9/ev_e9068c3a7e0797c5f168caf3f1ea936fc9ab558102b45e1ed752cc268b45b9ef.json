@@ -1,0 +1,86 @@
+{
+  "id": "ev_e9068c3a7e0797c5f168caf3f1ea936fc9ab558102b45e1ed752cc268b45b9ef",
+  "subject": {
+    "kind": "website",
+    "name": "https://poki.com/en/g/subway-surfers"
+  },
+  "operation": "web_page_states_capture",
+  "params": {
+    "max_states": 4,
+    "width": 1440
+  },
+  "result": {
+    "folder": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/capture/states",
+    "found": 4,
+    "states": [
+      {
+        "changed": [
+          "section opened"
+        ],
+        "file": "state-1.png",
+        "index": 0,
+        "kind": "section",
+        "label": "Can you play Subway Surfers without downloading anything?",
+        "sha256": "eab9251bfd803ad17e3d24054071bc324160f4ff8c2ae4f4fc285b4715366564"
+      },
+      {
+        "changed": [
+          "section opened"
+        ],
+        "file": "state-2.png",
+        "index": 1,
+        "kind": "section",
+        "label": "Is there an end to Subway Surfers?",
+        "sha256": "fa3c8cdea1a1a92b8b32ab4c73e3aef8de477b7545d6bb187f448660bd0988aa"
+      },
+      {
+        "changed": [
+          "section opened"
+        ],
+        "file": "state-3.png",
+        "index": 2,
+        "kind": "section",
+        "label": "What is the high score in Subway Surfers?",
+        "sha256": "cfdb646c5933b729e919d6e212b1dd1e9f2e8c35d39be1e2d639693e50df1f84"
+      },
+      {
+        "changed": [
+          "section opened"
+        ],
+        "file": "state-4.png",
+        "index": 3,
+        "kind": "section",
+        "label": "When did Subway Surfers come out?",
+        "sha256": "ecea530b3ba0e53af06fe0123298bf1f53b6c1e6d41dc96819e7a07d7ae7b096"
+      }
+    ],
+    "url": "https://poki.com/en/g/subway-surfers"
+  },
+  "summary": "Opened 4 of 4 control(s) on https://poki.com/en/g/subway-surfers; 4 pictured in /Users/mac/Downloads/出海小游戏插件/subway-surfers-game/capture/states.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "first_controls",
+      "message": "Only the first controls found are opened, one at a time; menus inside menus and hover-only menus are not."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 4,
+    "total": 4
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "https://poki.com/en/g/subway-surfers"
+    }
+  ],
+  "links": []
+}

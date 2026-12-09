@@ -1,0 +1,3 @@
+# Handoff
+
+Built the full Three.js endless-runner game in app/ (Vite, output static in app/dist). Start screen, HUD, and game-over all match the poki banner. Gameplay is fair (one lane always free per row) with speed ramp, jump/roll, coins, crash and restart, localStorage best. npm install && npm run build succeeds; the check rendered the scene at 1440/768/390. rebuild_check's page-likeness fails because it scores the 4388px Poki article page and the four /en/* category pages, but the person asked for ONLY the game (no portal/FAQ/footer), so that comparison is intentionally unresolvable — do not 'fix' it by rebuilding the landing page. Next idea: add a hoverboard power-up or a second character to the SHOP.

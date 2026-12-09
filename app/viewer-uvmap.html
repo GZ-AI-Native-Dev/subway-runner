@@ -1,0 +1,19 @@
+<!doctype html><html><body style="margin:0;background:#8fd3ff"><script type="module">
+import * as THREE from 'three';
+const params = new URLSearchParams(location.search);
+const url = params.get('url') || '/game/jake-tex@2x.png';
+const u = +(params.get('u') || 0.09), v = +(params.get('v') || 0.8);
+const renderer = new THREE.WebGLRenderer({preserveDrawingBuffer:true}); renderer.setSize(256,256); document.body.appendChild(renderer.domElement);
+const tex = await new THREE.TextureLoader().loadAsync(url); tex.colorSpace = THREE.SRGBColorSpace; tex.flipY = true;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xff00ff);
+const mat = new THREE.MeshBasicMaterial({map:tex});
+// quad spanning uv (u..u+0.02, v..v+0.02)
+const g = new THREE.BufferGeometry();
+g.setAttribute('position', new THREE.Float32BufferAttribute([-1,-1,0, 1,-1,0, 1,1,0, -1,1,0],3));
+g.setAttribute('uv', new THREE.Float32BufferAttribute([u,v, u+0.02,v, u+0.02,v+0.02, u,v+0.02],2));
+g.setIndex([0,1,2, 0,2,3]);
+scene.add(new THREE.Mesh(g, mat));
+renderer.render(scene, new THREE.OrthographicCamera(-1,1,1,-1,0,1));
+const gl = renderer.getContext(); const px = new Uint8Array(4); gl.readPixels(128,128,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
+window.__px = [px[0],px[1],px[2]]; window.__done = true;
+</script></body></html>

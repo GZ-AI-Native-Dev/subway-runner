@@ -1,0 +1,21 @@
+<!doctype html><html><body style="margin:0"><script type="module">
+import * as THREE from 'three';
+const renderer = new THREE.WebGLRenderer({preserveDrawingBuffer:true}); renderer.setSize(64,64); document.body.appendChild(renderer.domElement);
+const tex = await new THREE.TextureLoader().loadAsync('/game/jake-tex@2x.png');
+tex.colorSpace = THREE.SRGBColorSpace; tex.flipY = true; tex.needsUpdate = true;
+const gl = renderer.getContext();
+// force upload
+const tmp = new THREE.Scene(); tmp.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), new THREE.MeshBasicMaterial({map:tex})));
+renderer.render(tmp, new THREE.OrthographicCamera(-1,1,1,-1,0,1));
+const w = tex.image.width, h = tex.image.height;
+const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex.__webglTexture || (renderer.properties.get(tex).__webglTexture), 0);
+const px = new Uint8Array(4*4);
+window.__read = [];
+for (const [u,v] of [[0.09,0.8],[0.097,0.39],[0.5,0.5],[0.1,0.6]]) {
+  gl.readPixels(Math.round(u*(w-1)), Math.round(v*(h-1)), 1,1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  window.__read.push([u,v,px[0],px[1],px[2]]);
+}
+const st = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+window.__done = true; window.__fbStatus = st;
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html><body style="margin:0;background:#8fd3ff"><script type="module">
+import * as THREE from 'three';
+import { loadPK, buildGeometry } from '/src/pk.js';
+import { loadAssets, tex as texC } from '/src/assets.js';
+const pk = await loadPK('/game/avatar_jake.pk');
+const g = pk.meta.geometry.find(x => x.name === 'Mesh.002');
+const geo = buildGeometry(g.primitives[0]);
+const useCache = new URLSearchParams(location.search).get('cache')==='1';
+let tex; if (useCache) { await loadAssets(); tex = texC('jake-tex@2x.png'); } else { tex = await new THREE.TextureLoader().loadAsync('/game/jake-tex@2x.png'); tex.colorSpace = THREE.SRGBColorSpace; tex.flipY = true; }
+const renderer = new THREE.WebGLRenderer({preserveDrawingBuffer:true, antialias:true}); renderer.setSize(512,512); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x8fd3ff);
+scene.add(new THREE.AmbientLight(0xffffff, 3));
+scene.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map:tex, side:THREE.DoubleSide})));
+const box = new THREE.Box3().setFromObject(scene); const c = box.getCenter(new THREE.Vector3()); const s = box.getSize(new THREE.Vector3()).length();
+const cam = new THREE.PerspectiveCamera(35, 1, 0.001, 100); cam.position.set(c.x+s*0.6, c.y+s*0.4, c.z+s*0.6); cam.lookAt(c);
+renderer.render(scene, cam);
+const uv = geo.attributes.uv; window.__uv0=[uv.getX(0),uv.getY(0)]; window.__done=true;
+</script></body></html>

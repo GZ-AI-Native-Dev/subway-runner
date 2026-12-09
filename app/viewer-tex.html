@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0">
+<script type="module">
+import * as THREE from 'three';
+const params = new URLSearchParams(location.search);
+const url = params.get('url') || '/game/jake-tex@2x.png';
+const pts = (params.get('pts')||'0.5,0.5;0.1,0.6').split(';').map(p=>p.split(',').map(Number));
+const renderer = new THREE.WebGLRenderer({preserveDrawingBuffer:true}); renderer.setSize(256,256); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+const tex = await new THREE.TextureLoader().loadAsync(url);
+tex.flipY = params.get('flip') === '1'; tex.colorSpace = THREE.SRGBColorSpace; tex.needsUpdate = true;
+const mat = new THREE.MeshBasicMaterial({map:tex});
+scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), mat));
+renderer.render(scene, cam);
+const gl = renderer.getContext(); const px = new Uint8Array(4);
+const samples = [];
+for (const [u,v] of pts) { gl.readPixels(Math.round(u*255), Math.round(v*255), 1,1, gl.RGBA, gl.UNSIGNED_BYTE, px); samples.push([u,v,px[0],px[1],px[2]]); }
+window.__done = true; window.__samples = samples;
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html><body style="margin:0;background:#8fd3ff"><script type="module">
+import * as THREE from 'three';
+import { loadAssets, makeCharacter, tex } from '/src/assets.js';
+import { updateBakes } from '/src/pk.js';
+const params=new URLSearchParams(location.search); const mode=params.get('mode')||'cache';
+const assets = await loadAssets(); const ch = makeCharacter(assets);
+const act=ch.actions.run; act.reset().play(); act.paused=true; act.time=0.25; ch.mixer.update(0); ch.normalizeBones(); ch.rig.updateMatrixWorld(true); updateBakes(ch.built.bakes);
+const meshes=[]; const walk=o=>{ if(o.isMesh) meshes.push(o); if(o.children) o.children.forEach(walk); }; walk(ch.body); const body=meshes[2];
+const W=innerWidth,H=innerHeight; const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); renderer.setSize(W,H); document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x8fd3ff); scene.add(new THREE.AmbientLight(0xffffff,3)); scene.add(ch.rig); scene.add(ch.wrap);
+const T=tex('jake-tex@2x.png');
+const plane=new THREE.Mesh(new THREE.PlaneGeometry(0.5,0.5), new THREE.MeshBasicMaterial({map:T})); plane.position.set(0.6,0.9,0); scene.add(plane);
+if(mode==='fresh'){ const f=await new THREE.TextureLoader().loadAsync('/game/jake-tex@2x.png'); f.colorSpace=THREE.SRGBColorSpace; body.material.map=f; }
+if(mode==='cache-basic'){ body.material=new THREE.MeshBasicMaterial({map:T}); }
+const cam=new THREE.PerspectiveCamera(35,W/H,0.1,100); cam.position.set(0,1.0,4.2); cam.lookAt(0,0.9,0);
+scene.updateMatrixWorld(true); renderer.render(scene,cam);
+const gl=renderer.getContext(); const px=new Uint8Array(4); gl.readPixels(5,5,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
+window.__done=true; window.__info={meshes:meshes.length, bodyUV:[body.geometry.attributes.uv.getX(0).toFixed(3), body.geometry.attributes.uv.getY(0).toFixed(3)], ver:T.version};
+</script></body></html>

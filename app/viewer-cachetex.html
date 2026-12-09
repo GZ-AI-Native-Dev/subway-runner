@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0;background:#8fd3ff"><script type="module">
+import * as THREE from 'three';
+import { loadAssets, tex } from '/src/assets.js';
+const assets = await loadAssets();
+const W=innerWidth,H=innerHeight; const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); renderer.setSize(W,H); document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x8fd3ff); scene.add(new THREE.AmbientLight(0xffffff,3));
+const T = tex('jake-tex@2x.png');
+const mk=(t,x)=>{ const g=new THREE.PlaneGeometry(1,1); const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:t})); m.position.x=x; scene.add(m); return m; };
+mk(T, -0.6);
+const fresh = await new THREE.TextureLoader().loadAsync('/game/jake-tex@2x.png'); fresh.colorSpace=THREE.SRGBColorSpace; mk(fresh, 0.6);
+const cam=new THREE.OrthographicCamera(-1.5,1.5,0.75,-0.75,0.1,10); cam.position.z=3; cam.lookAt(0,0,0);
+renderer.render(scene,cam);
+window.__cmp = {cacheFlipY:T.flipY, cacheCS:T.colorSpace, cacheImgW:T.image?.naturalWidth, cacheVer:T.version, freshVer:fresh.version, same:T===fresh, cacheUUID:T.uuid, freshUUID:fresh.uuid};
+window.__done=true;
+</script></body></html>

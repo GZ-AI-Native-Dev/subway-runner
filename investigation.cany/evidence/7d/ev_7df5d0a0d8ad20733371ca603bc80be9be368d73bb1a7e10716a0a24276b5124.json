@@ -1,0 +1,45 @@
+{
+  "id": "ev_7df5d0a0d8ad20733371ca603bc80be9be368d73bb1a7e10716a0a24276b5124",
+  "subject": {
+    "kind": "website",
+    "name": "http://127.0.0.1:63362/"
+  },
+  "operation": "web_page_states_capture",
+  "params": {
+    "max_states": 8,
+    "width": 1440
+  },
+  "result": {
+    "folder": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/checks/round-0/states",
+    "found": 0,
+    "states": [],
+    "url": "http://127.0.0.1:63362/"
+  },
+  "summary": "http://127.0.0.1:63362/ has no menus, pop-ups, tabs or collapsed sections to open.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "first_controls",
+      "message": "Only the first controls found are opened, one at a time; menus inside menus and hover-only menus are not."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 0,
+    "total": 0
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "http://127.0.0.1:63362/"
+    }
+  ],
+  "links": []
+}

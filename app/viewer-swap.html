@@ -1,0 +1,25 @@
+<!doctype html><html><body style="margin:0;background:#8fd3ff"><script type="module">
+import * as THREE from 'three';
+import { loadAssets, makeCharacter } from '/src/assets.js';
+import { updateBakes, buildGeometry } from '/src/pk.js';
+const params = new URLSearchParams(location.search); const mode = params.get('mode') || 'swap';
+const assets = await loadAssets(); const ch = makeCharacter(assets);
+const W=innerWidth,H=innerHeight; const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); renderer.setSize(W,H); document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x8fd3ff); scene.add(new THREE.AmbientLight(0xffffff,3)); scene.add(ch.rig); scene.add(ch.wrap);
+const act=ch.actions.run; act.reset().play(); act.paused=true; act.time=0.25; ch.mixer.update(0); ch.normalizeBones(); ch.rig.updateMatrixWorld(true); updateBakes(ch.built.bakes);
+const meshes=[]; const walk=o=>{ if(o.isMesh) meshes.push(o); if(o.children) o.children.forEach(walk); }; walk(ch.body);
+const body=meshes[2];
+if (mode==='swap') { // replace the baked geometry with the raw source geometry (same UVs)
+  const g=assets.character.meta.geometry.find(x=>x.name==='Mesh.002'); const raw=buildGeometry(g.primitives[0]);
+  body.geometry=raw; body.frustumCulled=false;
+}
+if (mode==='newmat') { body.material = new THREE.MeshBasicMaterial({map: body.material.map}); }
+if (mode==='newmat-notex') { body.material = new THREE.MeshBasicMaterial({color:0xff8800}); }
+if (mode==='freshtex') { const t=await new THREE.TextureLoader().loadAsync('/game/jake-tex@2x.png'); t.colorSpace=THREE.SRGBColorSpace; body.material=new THREE.MeshBasicMaterial({map:t}); }
+if (mode==='freshtex-aniso') { const t=await new THREE.TextureLoader().loadAsync('/game/jake-tex@2x.png'); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; body.material=new THREE.MeshBasicMaterial({map:t}); }
+if (mode==='copyuv') { // copy UV into a brand-new attribute
+  const uv=body.geometry.attributes.uv; body.geometry.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uv.array),2));
+}
+const cam=new THREE.PerspectiveCamera(35,W/H,0.1,100); cam.position.set(3.6,1.5,0); cam.lookAt(0,0.95,0);
+renderer.render(scene,cam); window.__done=true;
+</script></body></html>

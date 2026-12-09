@@ -1,0 +1,18 @@
+<!doctype html><html><body style="margin:0;background:#8fd3ff"><script type="module">
+import * as THREE from 'three';
+import { loadAssets, makeCharacter, tex } from '/src/assets.js';
+import { updateBakes } from '/src/pk.js';
+const assets = await loadAssets();
+const W=innerWidth,H=innerHeight; const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); renderer.setSize(W,H); document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x8fd3ff); scene.add(new THREE.AmbientLight(0xffffff,3));
+const fresh = await new THREE.TextureLoader().loadAsync('/game/jake-tex@2x.png'); fresh.colorSpace=THREE.SRGBColorSpace; fresh.flipY=true;
+const mk=(x, useFresh)=>{ const ch=makeCharacter(assets); const act=ch.actions.run; act.reset().play(); act.paused=true; act.time=0.25; ch.mixer.update(0); ch.normalizeBones(); ch.rig.updateMatrixWorld(true); updateBakes(ch.built.bakes); if(useFresh){ const walk=o=>{ if(o.isMesh && o.material.map) o.material.map=fresh; if(o.children) o.children.forEach(walk); }; walk(ch.body); } scene.add(ch.rig); scene.add(ch.wrap); ch.wrap.position.x=x; return ch; };
+const A=mk(-0.6,false); mk(0.6,true);
+const params=new URLSearchParams(location.search);
+if(params.get('reup')==='1'){ const T=tex('jake-tex@2x.png'); T.needsUpdate=true; }
+if(params.get('nomip')==='1'){ const T=tex('jake-tex@2x.png'); T.generateMipmaps=false; T.minFilter=THREE.LinearFilter; T.needsUpdate=true; }
+if(params.get('basic')==='1'){ const walk=o=>{ if(o.isMesh){ o.material=new THREE.MeshBasicMaterial({map:o.material.map, side:THREE.DoubleSide}); } if(o.children) o.children.forEach(walk); }; walk(A.body); window.__m=(window.__m||[]).concat(['meshes='+n]); }
+if(params.get('check')==='1'){ window.__m='ran'; let n=0; const walk=o=>{ if(o.isMesh){ n++; const t=o.material.map; window.__m=(window.__m||[]).concat([o.name+':'+(t?t.image?.src?.split('/').pop():'null')+':v'+(t?.version)+':flip'+(t?.flipY)+':'+(t?.colorSpace)+':'+t?.uuid.slice(0,6)+':aniso'+t?.anisotropy+':mip'+t?.generateMipmaps+':'+t?.minFilter]); } if(o.children) o.children.forEach(walk); }; walk(A.body); window.__m=(window.__m||[]).concat(['meshes='+n]); }
+const cam=new THREE.PerspectiveCamera(35,W/H,0.1,100); cam.position.set(0,1.2,4.5); cam.lookAt(0,0.9,0);
+scene.updateMatrixWorld(true); renderer.render(scene,cam); window.__done=true;
+</script></body></html>

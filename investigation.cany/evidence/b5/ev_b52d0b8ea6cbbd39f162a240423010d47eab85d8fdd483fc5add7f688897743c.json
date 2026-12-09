@@ -1,0 +1,239 @@
+{
+  "id": "ev_b52d0b8ea6cbbd39f162a240423010d47eab85d8fdd483fc5add7f688897743c",
+  "subject": {
+    "kind": "website",
+    "name": "http://127.0.0.1:63362/"
+  },
+  "operation": "web_site_capture",
+  "params": {
+    "include_html": false,
+    "max_height": 12000,
+    "noise_pass": false,
+    "visitor_view": true,
+    "widths": [
+      1440,
+      768,
+      390
+    ]
+  },
+  "result": {
+    "counts": {
+      "forms": 0,
+      "headings": 0,
+      "images": 0,
+      "links": 0,
+      "outline": 3
+    },
+    "design": {
+      "backgrounds": [
+        {
+          "count": 3,
+          "value": "#ffffff"
+        },
+        {
+          "count": 2,
+          "value": "#0b1330"
+        },
+        {
+          "count": 1,
+          "value": "#ff3b3b"
+        }
+      ],
+      "font_sizes": [
+        {
+          "count": 3,
+          "value": "20px"
+        },
+        {
+          "count": 3,
+          "value": "24px"
+        },
+        {
+          "count": 2,
+          "value": "96px"
+        },
+        {
+          "count": 1,
+          "value": "40px"
+        },
+        {
+          "count": 1,
+          "value": "14px"
+        }
+      ],
+      "font_weights": [
+        {
+          "count": 9,
+          "value": "900"
+        },
+        {
+          "count": 1,
+          "value": "400"
+        }
+      ],
+      "fonts": [
+        {
+          "count": 10,
+          "value": "\"Trebuchet MS\", Verdana, Nunito, \"Segoe UI\", system-ui, sans-serif"
+        }
+      ],
+      "max_widths": [],
+      "radii": [
+        {
+          "count": 3,
+          "value": "14px"
+        },
+        {
+          "count": 1,
+          "value": "40px"
+        }
+      ],
+      "shadows": [
+        {
+          "count": 3,
+          "value": "rgb(11, 19, 48) 0px 5px 0px 0px"
+        },
+        {
+          "count": 1,
+          "value": "rgba(0, 0, 0, 0.35) 0px 6px 0px 0px, rgba(255, 59, 59, 0.6) 0px 0px 24px 0px"
+        }
+      ],
+      "spacing": [
+        {
+          "count": 6,
+          "value": "12px"
+        },
+        {
+          "count": 6,
+          "value": "18px"
+        },
+        {
+          "count": 6,
+          "value": "8px"
+        },
+        {
+          "count": 2,
+          "value": "10px"
+        },
+        {
+          "count": 2,
+          "value": "34px"
+        },
+        {
+          "count": 2,
+          "value": "16px"
+        },
+        {
+          "count": 1,
+          "value": "81px"
+        },
+        {
+          "count": 1,
+          "value": "54px"
+        },
+        {
+          "count": 1,
+          "value": "72px"
+        },
+        {
+          "count": 1,
+          "value": "36px"
+        }
+      ],
+      "text_colors": [
+        {
+          "count": 6,
+          "value": "#0b1330"
+        },
+        {
+          "count": 1,
+          "value": "#ffd21a"
+        },
+        {
+          "count": 1,
+          "value": "#19c3ff"
+        },
+        {
+          "count": 1,
+          "value": "#ffffff"
+        },
+        {
+          "count": 1,
+          "value": "#ffffffb3"
+        }
+      ]
+    },
+    "files": [
+      "README.md",
+      "capture.json"
+    ],
+    "html_bytes": 0,
+    "output_directory": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/checks/round-0",
+    "screenshots": [
+      {
+        "css_width": 1440,
+        "cut": false,
+        "file": "screenshot-1440.png",
+        "height": 900,
+        "sha256": "afe319993fcac069ca4333667871c760f61a32c3ee89de87d71bd7ca980e3f61",
+        "width": 1440
+      },
+      {
+        "css_width": 768,
+        "cut": false,
+        "file": "screenshot-768.png",
+        "height": 900,
+        "sha256": "d6f0e3114b7bc68e6105f1d6ae05af1b899136d8c1a871067d674dafd15dcf55",
+        "width": 768
+      },
+      {
+        "css_width": 390,
+        "cut": false,
+        "file": "screenshot-390.png",
+        "height": 900,
+        "sha256": "bb57d219f0af53b715ee0aa0ef3350ca16fdb01a556bd75ff62d9cdd62233787",
+        "width": 390
+      }
+    ],
+    "sign_in_page": false,
+    "signed_in": false,
+    "signed_in_site": null,
+    "title": "Subway Runner",
+    "url": "http://127.0.0.1:63362/"
+  },
+  "summary": "Captured http://127.0.0.1:63362/: 3 screenshot(s), 3 outline items, 0 headings, 0 images, 0 links, 0 forms → /Users/mac/Downloads/出海小游戏插件/subway-surfers-game/checks/round-0.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "one_state",
+      "message": "One state of the page: menus, dialogs and content behind interactions are not opened."
+    },
+    {
+      "code": "visitor_view",
+      "message": "Clean room: only what a visitor sees was kept (screenshots, visible text, measured layout and styles); not the page's HTML, CSS rules, scripts, requests or errors."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "http://127.0.0.1:63362/"
+    },
+    {
+      "kind": "path",
+      "value": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/checks/round-0"
+    }
+  ],
+  "links": []
+}

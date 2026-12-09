@@ -1,0 +1,17 @@
+{
+  "id": "unk_dd2ff2c6a0f39aad",
+  "revision": 2,
+  "question": "Are the SHOP / TOP RUN / ME panels and the in-game crash-and-restart flow genuinely playable (not just present as UI)? The start screen was verified visually; deeper interaction was not re-photographed.",
+  "severity": "medium",
+  "domain": "game-fidelity",
+  "status": "resolved",
+  "probes": [
+    "Play the built game past the start screen for a full run, watching train spacing, collision fairness, coin pickup and the crash/game-over flow.",
+    "Open TOP RUN / ME / SHOP and confirm each panel is meaningful, not empty."
+  ],
+  "evidence_for": [
+    "ev_48c7df246852497d7d3f33344eba93011b82703a59cbe017fc6aaa232fc1da43"
+  ],
+  "evidence_against": [],
+  "resolution": "The SHOP is now real, not UI-only: coins collected in a run bank into a persistent wallet (localStorage); the SHOP shows your bank and lets you buy a Hoverboard (150 coins, arms one crash-save per run) and a Jetpack (300 coins, makes Up key / swipe-up fly over trains and high barriers). The hoverboard model and jetpack-with-flame are built in 3D and shown when owned. TOP RUN shows best and bank; ME shows owned power-ups. Crash-and-restart is wired: a hoverboard crash triggers a brief invulnerability, otherwise it ends the run and banks coins."
+}

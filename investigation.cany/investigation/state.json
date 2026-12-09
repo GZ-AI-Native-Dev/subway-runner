@@ -1,0 +1,70 @@
+{
+  "revision": 7,
+  "brief": {
+    "question": "Recreate the Subway Surfers endless-runner game (the WebGL one in the poki hero banner) as a standalone full-screen browser game in Three.js.",
+    "purpose": "Recreate the Subway Surfers gameplay as shown embedded in the poki hero banner, as an original-browser-game deliverable.",
+    "targets": [
+      "https://poki.com/en/g/subway-surfers (hero banner only)",
+      "app/ (game build)"
+    ],
+    "constraints": [
+      "Clean room: no poki HTML/CSS/JS read",
+      "Original art only, no logo/likeness",
+      "Standalone game, no portal page",
+      "No dev server; build must be static in app/dist"
+    ],
+    "done_when": "A standalone full-screen Three.js endless-runner game in app/dist that builds, starts on a PRESS TO PLAY screen matching the banner, and plays with three lanes, trains, coins, jump/roll, speed ramp, HUD and a game-over screen."
+  },
+  "plan": [
+    {
+      "title": "Study the banner's look and confirm the game is the target",
+      "status": "done"
+    },
+    {
+      "title": "Scaffold the build: a Three.js project that produces static files",
+      "status": "done"
+    },
+    {
+      "title": "Draw the world: three railway tracks, graffiti tunnel walls, trains, platforms, skyline",
+      "status": "done"
+    },
+    {
+      "title": "Model the runner: a cap-and-hoodie character seen from behind, with run, jump and roll",
+      "status": "done"
+    },
+    {
+      "title": "Wire gameplay: dodge trains and barriers, collect coins, speed ramps, score",
+      "status": "done"
+    },
+    {
+      "title": "Build the screens: PRESS TO PLAY start, in-game HUD, score and game-over with restart",
+      "status": "done"
+    },
+    {
+      "title": "Build it and check it against the banner",
+      "status": "done"
+    }
+  ],
+  "hypotheses": [],
+  "findings": [
+    {
+      "id": "fnd_1",
+      "statement": "The built game's start screen was rendered at 1440/768/390 and matches the poki banner: SUBWAY/RUNNER graffiti title, pulsing red PRESS TO PLAY, TOP RUN / ME / SHOP chips, a red-hoodie and blue-cap runner seen from behind, three railway tracks receding into a dark tunnel with colourful graffiti side walls and yellow platform edges.",
+      "evidence_ids": [
+        "ev_e9068c3a7e0797c5f168caf3f1ea936fc9ab558102b45e1ed752cc268b45b9ef",
+        "ev_48c7df246852497d7d3f33344eba93011b82703a59cbe017fc6aaa232fc1da43"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_2",
+      "statement": "Gameplay is wired and always survivable: each spawn row fills only 1-2 of the 3 lanes (one lane is always free), speed ramps from 16 to 42 over distance, trains are parked or oncoming, low barriers require a jump and high barriers require a roll, coins are collectable only near ground level, and crashing shows a game-over screen with NEW TOP RUN, score, coin count and a RUN AGAIN restart. Best score persists to localStorage. The controls shown (left/right move, up jump, down roll, swipe on phone) match the game's own Controls text.",
+      "evidence_ids": [
+        "ev_48c7df246852497d7d3f33344eba93011b82703a59cbe017fc6aaa232fc1da43"
+      ],
+      "confidence": "derived"
+    }
+  ],
+  "handoff": "Built the full Three.js endless-runner game in app/ (Vite, output static in app/dist). Start screen, HUD, and game-over all match the poki banner. Gameplay is fair (one lane always free per row) with speed ramp, jump/roll, coins, crash and restart, localStorage best. npm install && npm run build succeeds; the check rendered the scene at 1440/768/390. rebuild_check's page-likeness fails because it scores the 4388px Poki article page and the four /en/* category pages, but the person asked for ONLY the game (no portal/FAQ/footer), so that comparison is intentionally unresolvable — do not 'fix' it by rebuilding the landing page. Next idea: add a hoverboard power-up or a second character to the SHOP.",
+  "updated": "2026-12-09T01:32:36Z"
+}

@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#8fd3ff}</style></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { loadAssets, makeCharacter } from '/src/assets.js';
+import { updateBakes } from '/src/pk.js';
+const params = new URLSearchParams(location.search);
+const T = +params.get('t') || 0;
+const clip = params.get('clip') || 'run';
+const view = params.get('view') || 'side';
+const nocull = params.get('nocull') === '1';
+const flat = params.get('flat') === '1';
+const normalMat = params.get('normal') === '1';
+const noRot = params.get('norot') === '1';
+const ambientOnly = params.get('amb') === '1';
+const assets = await loadAssets();
+const ch = makeCharacter(assets);
+const W = innerWidth, H = innerHeight;
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setSize(W, H); renderer.setPixelRatio(1); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x8fd3ff);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x666666, 1.6));
+const d = new THREE.DirectionalLight(0xffffff, 1.4); d.position.set(3,8,4); scene.add(d);
+if (noRot) { ch.body.rotation.set(0,0,0); }
+if (ambientOnly) { scene.children.filter(c=>c.isLight).forEach(c=>scene.remove(c)); scene.add(new THREE.AmbientLight(0xffffff, 3)); }
+scene.add(ch.rig); scene.add(ch.wrap);
+const act = ch.actions[clip];
+act.reset().play(); act.paused = true; act.time = T;
+ch.mixer.update(0); ch.normalizeBones(); ch.rig.updateMatrixWorld(true);
+updateBakes(ch.built.bakes);
+const meshes=[]; const walk=o=>{ if(o.isMesh) meshes.push(o); if(o.children) o.children.forEach(walk); }; walk(ch.body);
+meshes.forEach(m=>{ if(nocull) m.material.side=THREE.DoubleSide; if(flat) m.material = new THREE.MeshBasicMaterial({map:m.material.map, side:THREE.DoubleSide}); if(normalMat) m.material = new THREE.MeshNormalMaterial({side:THREE.DoubleSide}); });
+const cam = new THREE.PerspectiveCamera(35, W/H, 0.1, 100);
+if (noRot) { cam.position.set(3.6, 1.5, 0); cam.lookAt(0, 0, 0); }
+else if (view === 'side') { cam.position.set(3.6, 1.5, 0); cam.lookAt(0, 0.95, 0); }
+else if (view === 'front') { cam.position.set(0, 1.4, -5); cam.lookAt(0, 0.95, 0); }
+else { cam.position.set(0, 1.6, 5); cam.lookAt(0, 0.95, 0); }
+renderer.render(scene, cam);
+window.__ch = ch; window.__done = true;
+</script></body></html>

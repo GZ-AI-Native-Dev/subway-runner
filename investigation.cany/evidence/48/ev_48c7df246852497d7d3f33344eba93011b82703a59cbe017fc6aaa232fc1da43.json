@@ -1,0 +1,434 @@
+{
+  "id": "ev_48c7df246852497d7d3f33344eba93011b82703a59cbe017fc6aaa232fc1da43",
+  "subject": {
+    "kind": "website",
+    "name": "https://poki.com/en/g/subway-surfers"
+  },
+  "operation": "web_site_capture",
+  "params": {
+    "include_html": false,
+    "max_height": 12000,
+    "noise_pass": true,
+    "visitor_view": true,
+    "widths": [
+      1440,
+      768,
+      390
+    ]
+  },
+  "result": {
+    "counts": {
+      "forms": 0,
+      "headings": 21,
+      "images": 159,
+      "links": 171,
+      "outline": 318
+    },
+    "design": {
+      "backgrounds": [
+        {
+          "count": 98,
+          "value": "#ffffff"
+        },
+        {
+          "count": 12,
+          "value": "#002b50"
+        },
+        {
+          "count": 11,
+          "value": "#f0f5fc"
+        },
+        {
+          "count": 9,
+          "value": "#009cff"
+        },
+        {
+          "count": 2,
+          "value": "#bac9de"
+        },
+        {
+          "count": 2,
+          "value": "#ffffff00"
+        },
+        {
+          "count": 2,
+          "value": "#ffffff80"
+        },
+        {
+          "count": 1,
+          "value": "#0f653e"
+        },
+        {
+          "count": 1,
+          "value": "#ff9e00"
+        },
+        {
+          "count": 1,
+          "value": "#ff7690"
+        },
+        {
+          "count": 1,
+          "value": "#15c8d1"
+        },
+        {
+          "count": 1,
+          "value": "#c977e8"
+        }
+      ],
+      "font_sizes": [
+        {
+          "count": 151,
+          "value": "18px"
+        },
+        {
+          "count": 84,
+          "value": "14px"
+        },
+        {
+          "count": 36,
+          "value": "12px"
+        },
+        {
+          "count": 23,
+          "value": "16px"
+        },
+        {
+          "count": 8,
+          "value": "22px"
+        },
+        {
+          "count": 5,
+          "value": "28px"
+        },
+        {
+          "count": 2,
+          "value": "10px"
+        },
+        {
+          "count": 1,
+          "value": "0px"
+        },
+        {
+          "count": 1,
+          "value": "20px"
+        },
+        {
+          "count": 1,
+          "value": "8px"
+        },
+        {
+          "count": 1,
+          "value": "9px"
+        },
+        {
+          "count": 1,
+          "value": "36px"
+        }
+      ],
+      "font_weights": [
+        {
+          "count": 166,
+          "value": "700"
+        },
+        {
+          "count": 148,
+          "value": "400"
+        }
+      ],
+      "fonts": [
+        {
+          "count": 163,
+          "value": "\"Proxima Nova\", \"Noto Sans Arabic\", sans-serif"
+        },
+        {
+          "count": 115,
+          "value": "\"Proxima Nova\", \"Open Sans\", \"Gill Sans MT\", \"Gill Sans\", \"Noto Sans Arabic\", Arial, sans-serif"
+        },
+        {
+          "count": 30,
+          "value": "Torus, \"Noto Sans Arabic\", sans-serif"
+        },
+        {
+          "count": 4,
+          "value": "Torus"
+        },
+        {
+          "count": 2,
+          "value": "Arial, sans-serif"
+        }
+      ],
+      "max_widths": [
+        {
+          "count": 21,
+          "value": "200px"
+        },
+        {
+          "count": 8,
+          "value": "1084px"
+        },
+        {
+          "count": 1,
+          "value": "204px"
+        },
+        {
+          "count": 1,
+          "value": "1860px"
+        }
+      ],
+      "radii": [
+        {
+          "count": 143,
+          "value": "16px"
+        },
+        {
+          "count": 11,
+          "value": "16px 0px 0px 16px"
+        },
+        {
+          "count": 8,
+          "value": "50%"
+        },
+        {
+          "count": 7,
+          "value": "8px"
+        },
+        {
+          "count": 5,
+          "value": "9999px"
+        },
+        {
+          "count": 4,
+          "value": "32px"
+        },
+        {
+          "count": 2,
+          "value": "3px 14px 14px 0px"
+        },
+        {
+          "count": 1,
+          "value": "0px 0px 16px 16px"
+        },
+        {
+          "count": 1,
+          "value": "0px 0px 0px 16px"
+        },
+        {
+          "count": 1,
+          "value": "0px 0px 16px"
+        }
+      ],
+      "shadows": [
+        {
+          "count": 78,
+          "value": "rgba(93, 107, 132, 0.3) 0px 7px 10px 4px"
+        },
+        {
+          "count": 4,
+          "value": "rgba(93, 107, 132, 0.2) 0px 3px 5px 3px"
+        },
+        {
+          "count": 2,
+          "value": "rgba(93, 107, 132, 0.2) 1px 2px 3px 1px"
+        }
+      ],
+      "spacing": [
+        {
+          "count": 351,
+          "value": "12px"
+        },
+        {
+          "count": 144,
+          "value": "8px"
+        },
+        {
+          "count": 139,
+          "value": "16px"
+        },
+        {
+          "count": 40,
+          "value": "24px"
+        },
+        {
+          "count": 16,
+          "value": "4px"
+        },
+        {
+          "count": 16,
+          "value": "2px"
+        },
+        {
+          "count": 10,
+          "value": "32px"
+        },
+        {
+          "count": 8,
+          "value": "6px"
+        },
+        {
+          "count": 4,
+          "value": "48px"
+        },
+        {
+          "count": 2,
+          "value": "3px"
+        },
+        {
+          "count": 2,
+          "value": "56px"
+        },
+        {
+          "count": 2,
+          "value": "28px"
+        },
+        {
+          "count": 1,
+          "value": "15px"
+        },
+        {
+          "count": 1,
+          "value": "11px"
+        },
+        {
+          "count": 1,
+          "value": "-2px"
+        },
+        {
+          "count": 1,
+          "value": "26px"
+        },
+        {
+          "count": 1,
+          "value": "184px"
+        },
+        {
+          "count": 1,
+          "value": "64px"
+        },
+        {
+          "count": 1,
+          "value": "-18px"
+        },
+        {
+          "count": 1,
+          "value": "40px"
+        },
+        {
+          "count": 1,
+          "value": "-16px"
+        },
+        {
+          "count": 1,
+          "value": "-40px"
+        },
+        {
+          "count": 1,
+          "value": "1px"
+        }
+      ],
+      "text_colors": [
+        {
+          "count": 287,
+          "value": "#002b50"
+        },
+        {
+          "count": 14,
+          "value": "#009cff"
+        },
+        {
+          "count": 5,
+          "value": "#5d6b84"
+        },
+        {
+          "count": 4,
+          "value": "#6a78a3"
+        },
+        {
+          "count": 3,
+          "value": "#bac9de"
+        },
+        {
+          "count": 1,
+          "value": "#000000"
+        }
+      ]
+    },
+    "files": [
+      "README.md",
+      "capture.json"
+    ],
+    "html_bytes": 0,
+    "output_directory": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/capture",
+    "screenshots": [
+      {
+        "css_width": 1440,
+        "cut": false,
+        "file": "screenshot-1440.png",
+        "height": 4388,
+        "noise_file": "noise-1440.png",
+        "noise_tiles": 118,
+        "sha256": "91f678f64eef5d907421478cbf9245f79095b36171e72117b62d421d908ec198",
+        "width": 1440
+      },
+      {
+        "css_width": 768,
+        "cut": false,
+        "file": "screenshot-768.png",
+        "height": 5496,
+        "noise_file": "noise-768.png",
+        "noise_tiles": 73,
+        "sha256": "ed3749949d713410053e1dd19fb6ba63ac4da6eeb07125fd4b0171312f828033",
+        "width": 768
+      },
+      {
+        "css_width": 390,
+        "cut": false,
+        "file": "screenshot-390.png",
+        "height": 5736,
+        "noise_file": "noise-390.png",
+        "noise_tiles": 130,
+        "sha256": "8a84cacc6161c0353f43f953b2833dec165f8721bc8ae5b8c6a05d715065e7c9",
+        "width": 390
+      }
+    ],
+    "sign_in_page": false,
+    "signed_in": false,
+    "signed_in_site": null,
+    "title": "Subway Surfers - Play Online for Free! | Poki",
+    "url": "https://poki.com/en/g/subway-surfers"
+  },
+  "summary": "Captured https://poki.com/en/g/subway-surfers: 3 screenshot(s), 318 outline items, 21 headings, 159 images, 171 links, 0 forms → /Users/mac/Downloads/出海小游戏插件/subway-surfers-game/capture.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "one_state",
+      "message": "One state of the page: menus, dialogs and content behind interactions are not opened."
+    },
+    {
+      "code": "visitor_view",
+      "message": "Clean room: only what a visitor sees was kept (screenshots, visible text, measured layout and styles); not the page's HTML, CSS rules, scripts, requests or errors."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "https://poki.com/en/g/subway-surfers"
+    },
+    {
+      "kind": "path",
+      "value": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/capture"
+    }
+  ],
+  "links": []
+}

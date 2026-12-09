@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#2a1a4a}canvas{display:block}</style></head>
+<body><script type="module">
+import * as THREE from 'three'
+import { loadAssets } from './src/assets.js'
+const q = new URLSearchParams(location.search)
+const names = (q.get('n') || 'ground').split(',')
+const renderer = new THREE.WebGLRenderer({ antialias: true })
+renderer.setSize(innerWidth, innerHeight); document.body.appendChild(renderer.domElement)
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x2a1a4a)
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 5000)
+const cam = (q.get('cam') || '0,80,300').split(',').map(Number), look = (q.get('look') || '0,20,0').split(',').map(Number)
+camera.position.set(...cam); camera.lookAt(...look)
+scene.add(new THREE.HemisphereLight(0xffffff, 0x444466, 1.2))
+const d = new THREE.DirectionalLight(0xffffff, 1.5); d.position.set(50, 200, 100); scene.add(d)
+const assets = await loadAssets()
+let x = 0; const info = []
+for (const n of names) {
+  const src = []; assets.env.root.traverse(o => { if (o.isMesh && (o.name === n || o.name.startsWith(n + '_'))) src.push(o) })
+  if (!src.length) { info.push(n + ': none'); continue }
+  const grp = new THREE.Group(); grp.name = n
+  for (const o of src) {
+    const m = new THREE.Mesh(o.geometry, o.material); m.matrixAutoUpdate = false
+    let p = o; const chain = []; while (p && p !== assets.env.root) { chain.unshift(p); p = p.parent }
+    const mm = new THREE.Matrix4(); for (const c of chain) mm.multiply(c.matrix); m.matrix.copy(mm); m.matrixWorldNeedsUpdate = true; grp.add(m)
+  }
+  grp.position.x = x; scene.add(grp); const bb = new THREE.Box3().setFromObject(grp)
+  info.push(n + ' @' + x + ' size ' + bb.getSize(new THREE.Vector3()).toArray().map(v => v.toFixed(1)).join('x') + ' min ' + bb.min.toArray().map(v => v.toFixed(1)).join(','))
+  x += (bb.max.x - bb.min.x) + 40
+}
+scene.updateMatrixWorld(true); renderer.render(scene, camera)
+window.__env = { scene, camera, renderer, assets, info, THREE }
+window.__ready = true
+</script></body></html>

@@ -1,0 +1,17 @@
+{
+  "name": "subway-runner",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A 3D endless-runner subway game in Three.js.",
+  "scripts": {
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.8"
+  }
+}

@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0;background:#8fd3ff"><script type="module">
+import * as THREE from 'three';
+import { loadAssets, makeCharacter } from '/src/assets.js';
+import { updateBakes } from '/src/pk.js';
+const assets=await loadAssets(); const ch=makeCharacter(assets);
+const q=new URLSearchParams(location.search); const bp=q.get('bind')==='1', mode=q.get('mode')||''; const act=ch.actions.run; if(!bp){ if(mode==='norot'||mode==='nopos'){ for(const tr of act.getClip().tracks){ const prop=tr.name.split('.').pop(); if((mode==='norot'&&prop==='quaternion')||(mode==='nopos'&&prop==='position')) tr.enabled=false; } } act.reset().play(); act.paused=true; act.time=0.25; ch.mixer.update(0); ch.normalizeBones(); } ch.rig.updateMatrixWorld(true); updateBakes(ch.built.bakes);
+if(q.get('flat')==='1'){ for(const b of ch.built.bakes){ const m=b.mesh.material; b.mesh.material=new THREE.MeshBasicMaterial({map:m.map||null, color:0xffffff}); } }
+if(q.get('wire')==='1'){ for(const b of ch.built.bakes){ b.mesh.material=new THREE.MeshBasicMaterial({color:0xff0044, wireframe:true}); } }
+const W=innerWidth,H=innerHeight; const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); renderer.setSize(W,H); document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x8fd3ff); scene.add(new THREE.AmbientLight(0xffffff,2.5)); scene.add(ch.rig); scene.add(ch.wrap);
+const cam=new THREE.PerspectiveCamera(30,W/H,0.1,100);
+const i=+(new URLSearchParams(location.search).get('az')||0); const labels=['cam at -z (front)','cam at +x','cam at +z (game cam)','cam at -x']; const az=[0,90,180,270];
+const r=Math.hypot(3.6,1.5); const c=document.createElement('canvas'); c.width=W*4; c.height=H; const ctx=c.getContext('2d');
+const a=az[i]*Math.PI/180; cam.position.set(Math.sin(a)*r,1.5,-Math.cos(a)*r); cam.lookAt(0,0.95,0); renderer.render(scene,cam); const d=document.createElement('div'); d.textContent=labels[i]; d.style.cssText='position:fixed;top:8px;left:8px;font:20px sans-serif;color:#000;background:#fff8;padding:2px 6px'; document.body.appendChild(d); window.__done=true; window.__ch=ch; window.__assets=assets;
+</script></body></html>

@@ -1,0 +1,327 @@
+{
+  "id": "ev_659f3dcc96637794d14e26b4a4f2b95a658011d19bbbcedd8ed8b94b1968d193",
+  "subject": {
+    "kind": "website",
+    "name": "https://poki.com/zh/%E5%B0%84%E5%87%BB"
+  },
+  "operation": "web_site_capture",
+  "params": {
+    "include_html": false,
+    "max_height": 12000,
+    "noise_pass": true,
+    "visitor_view": true,
+    "widths": [
+      1440,
+      768,
+      390
+    ]
+  },
+  "result": {
+    "counts": {
+      "forms": 0,
+      "headings": 17,
+      "images": 211,
+      "links": 248,
+      "outline": 411
+    },
+    "design": {
+      "backgrounds": [
+        {
+          "count": 22,
+          "value": "#ffffff"
+        },
+        {
+          "count": 3,
+          "value": "#f0f5fc"
+        },
+        {
+          "count": 3,
+          "value": "#002b50"
+        },
+        {
+          "count": 2,
+          "value": "#009cff"
+        },
+        {
+          "count": 1,
+          "value": "#bac9de"
+        }
+      ],
+      "font_sizes": [
+        {
+          "count": 54,
+          "value": "16px"
+        },
+        {
+          "count": 30,
+          "value": "14px"
+        },
+        {
+          "count": 12,
+          "value": "12px"
+        },
+        {
+          "count": 10,
+          "value": "18.72px"
+        },
+        {
+          "count": 5,
+          "value": "24px"
+        },
+        {
+          "count": 1,
+          "value": "0px"
+        },
+        {
+          "count": 1,
+          "value": "20px"
+        },
+        {
+          "count": 1,
+          "value": "36px"
+        },
+        {
+          "count": 1,
+          "value": "18px"
+        }
+      ],
+      "font_weights": [
+        {
+          "count": 70,
+          "value": "700"
+        },
+        {
+          "count": 45,
+          "value": "400"
+        }
+      ],
+      "fonts": [
+        {
+          "count": 103,
+          "value": "\"Proxima Nova\", \"Open Sans\", \"Gill Sans MT\", \"Gill Sans\", \"Noto Sans Arabic\", Arial, sans-serif"
+        },
+        {
+          "count": 12,
+          "value": "Torus, \"Noto Sans Arabic\", sans-serif"
+        }
+      ],
+      "max_widths": [
+        {
+          "count": 19,
+          "value": "200px"
+        },
+        {
+          "count": 1,
+          "value": "1860px"
+        }
+      ],
+      "radii": [
+        {
+          "count": 321,
+          "value": "16px"
+        },
+        {
+          "count": 7,
+          "value": "16px 0px 0px 16px"
+        },
+        {
+          "count": 3,
+          "value": "50%"
+        },
+        {
+          "count": 1,
+          "value": "0px 0px 16px 16px"
+        },
+        {
+          "count": 1,
+          "value": "0px 0px 0px 16px"
+        },
+        {
+          "count": 1,
+          "value": "0px 0px 16px"
+        },
+        {
+          "count": 1,
+          "value": "9999px"
+        }
+      ],
+      "shadows": [
+        {
+          "count": 164,
+          "value": "rgba(93, 107, 132, 0.3) 0px 7px 10px 4px"
+        },
+        {
+          "count": 1,
+          "value": "rgba(93, 107, 132, 0.2) 0px 3px 5px 3px"
+        }
+      ],
+      "spacing": [
+        {
+          "count": 89,
+          "value": "16px"
+        },
+        {
+          "count": 61,
+          "value": "12px"
+        },
+        {
+          "count": 22,
+          "value": "8px"
+        },
+        {
+          "count": 13,
+          "value": "24px"
+        },
+        {
+          "count": 8,
+          "value": "4px"
+        },
+        {
+          "count": 8,
+          "value": "18.72px"
+        },
+        {
+          "count": 8,
+          "value": "32px"
+        },
+        {
+          "count": 2,
+          "value": "10px"
+        },
+        {
+          "count": 2,
+          "value": "56px"
+        },
+        {
+          "count": 2,
+          "value": "28px"
+        },
+        {
+          "count": 2,
+          "value": "48px"
+        },
+        {
+          "count": 1,
+          "value": "15px"
+        },
+        {
+          "count": 1,
+          "value": "11px"
+        },
+        {
+          "count": 1,
+          "value": "-2px"
+        },
+        {
+          "count": 1,
+          "value": "40px"
+        },
+        {
+          "count": 1,
+          "value": "1px"
+        }
+      ],
+      "text_colors": [
+        {
+          "count": 101,
+          "value": "#002b50"
+        },
+        {
+          "count": 8,
+          "value": "#0074e0"
+        },
+        {
+          "count": 3,
+          "value": "#bac9de"
+        },
+        {
+          "count": 1,
+          "value": "#000000"
+        },
+        {
+          "count": 1,
+          "value": "#5d6b84"
+        },
+        {
+          "count": 1,
+          "value": "#009cff"
+        }
+      ]
+    },
+    "files": [
+      "README.md",
+      "capture.json"
+    ],
+    "html_bytes": 0,
+    "output_directory": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/capture/routes/en-shooting",
+    "screenshots": [
+      {
+        "css_width": 1440,
+        "cut": false,
+        "file": "screenshot-1440.png",
+        "height": 4843,
+        "noise_tiles": 0,
+        "sha256": "744c62a6ee33107019981a0e6d1bb2245b9e0333109c9eb1066ff8a58d492fec",
+        "width": 1440
+      },
+      {
+        "css_width": 768,
+        "cut": false,
+        "file": "screenshot-768.png",
+        "height": 7649,
+        "noise_tiles": 0,
+        "sha256": "0e7f10d384c7dbe5ce384c695b4132ef0579847228a76d19c7d9da1403a17d70",
+        "width": 768
+      },
+      {
+        "css_width": 390,
+        "cut": false,
+        "file": "screenshot-390.png",
+        "height": 7612,
+        "noise_tiles": 0,
+        "sha256": "e1a61d4b9951deef8723d31c973501687f9c4c321244fdd5dff0bff3f976e8b9",
+        "width": 390
+      }
+    ],
+    "sign_in_page": false,
+    "signed_in": false,
+    "signed_in_site": null,
+    "title": "射击游戏 🔫 - 免费在线玩! | Poki (宝玩)",
+    "url": "https://poki.com/zh/%E5%B0%84%E5%87%BB#utm_source=redirect-en-zh"
+  },
+  "summary": "Captured https://poki.com/zh/%E5%B0%84%E5%87%BB: 3 screenshot(s), 411 outline items, 17 headings, 211 images, 248 links, 0 forms → /Users/mac/Downloads/出海小游戏插件/subway-surfers-game/capture/routes/en-shooting.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "one_state",
+      "message": "One state of the page: menus, dialogs and content behind interactions are not opened."
+    },
+    {
+      "code": "visitor_view",
+      "message": "Clean room: only what a visitor sees was kept (screenshots, visible text, measured layout and styles); not the page's HTML, CSS rules, scripts, requests or errors."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "https://poki.com/zh/%E5%B0%84%E5%87%BB"
+    },
+    {
+      "kind": "path",
+      "value": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/capture/routes/en-shooting"
+    }
+  ],
+  "links": []
+}

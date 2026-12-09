@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0;background:#8fd3ff"><script type="module">
+import * as THREE from 'three';
+import { loadAssets, tex } from '/src/assets.js';
+const assets = await loadAssets();
+const W=512,H=512; const renderer=new THREE.WebGLRenderer({preserveDrawingBuffer:true}); renderer.setSize(W,H); document.body.appendChild(renderer.domElement);
+const T=tex('jake-tex@2x.png');
+const scene=new THREE.Scene(); scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), new THREE.MeshBasicMaterial({map:T})));
+renderer.render(scene, new THREE.OrthographicCamera(-1,1,1,-1,0,1));
+const gl=renderer.getContext(); const tp=renderer.properties.get(T); const glTex=tp.__webglTexture;
+const w=T.image.width,h=T.image.height; const fb=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,gl.__webglTexture||glTex,0);
+const out=[]; for(const [u,v] of [[0.09,0.8],[0.5,0.5],[0.097,0.39]]){ const px=new Uint8Array(4); gl.readPixels(Math.round(u*(w-1)),Math.round(v*(h-1)),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px); out.push([u,v,px[0],px[1],px[2]]); }
+window.__out={read:out, fbStatus:gl.checkFramebufferStatus(gl.FRAMEBUFFER), glTexType:typeof glTex, ver:T.version, props:Object.keys(tp).filter(k=>k.startsWith('__'))};
+window.__done=true;
+</script></body></html>

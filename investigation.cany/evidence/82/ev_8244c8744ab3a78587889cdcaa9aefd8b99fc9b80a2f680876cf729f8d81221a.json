@@ -1,0 +1,157 @@
+{
+  "id": "ev_8244c8744ab3a78587889cdcaa9aefd8b99fc9b80a2f680876cf729f8d81221a",
+  "subject": {
+    "kind": "website",
+    "name": "http://127.0.0.1:57770/en/shooting"
+  },
+  "operation": "web_site_capture",
+  "params": {
+    "include_html": false,
+    "max_height": 12000,
+    "noise_pass": false,
+    "visitor_view": true,
+    "widths": [
+      1440,
+      768,
+      390
+    ]
+  },
+  "result": {
+    "counts": {
+      "forms": 0,
+      "headings": 0,
+      "images": 0,
+      "links": 0,
+      "outline": 10
+    },
+    "design": {
+      "backgrounds": [
+        {
+          "count": 10,
+          "value": "#efefef"
+        }
+      ],
+      "font_sizes": [
+        {
+          "count": 15,
+          "value": "16px"
+        },
+        {
+          "count": 13,
+          "value": "13.3333px"
+        }
+      ],
+      "font_weights": [
+        {
+          "count": 28,
+          "value": "400"
+        }
+      ],
+      "fonts": [
+        {
+          "count": 15,
+          "value": "\"PingFang SC\""
+        },
+        {
+          "count": 13,
+          "value": "Arial"
+        }
+      ],
+      "max_widths": [],
+      "radii": [],
+      "shadows": [],
+      "spacing": [
+        {
+          "count": 20,
+          "value": "1px"
+        },
+        {
+          "count": 20,
+          "value": "6px"
+        },
+        {
+          "count": 2,
+          "value": "8px"
+        }
+      ],
+      "text_colors": [
+        {
+          "count": 28,
+          "value": "#000000"
+        }
+      ]
+    },
+    "files": [
+      "README.md",
+      "capture.json"
+    ],
+    "html_bytes": 0,
+    "output_directory": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/checks/round-0/routes/en-shooting",
+    "screenshots": [
+      {
+        "css_width": 1440,
+        "cut": false,
+        "file": "screenshot-1440.png",
+        "height": 900,
+        "sha256": "0c058f89b56b4d447e6f33f6231ed0c89342de0bdf833d139384ae1c60a7094d",
+        "width": 1440
+      },
+      {
+        "css_width": 768,
+        "cut": false,
+        "file": "screenshot-768.png",
+        "height": 900,
+        "sha256": "6ec8a2ff0b0f6d73d01a29a2f1107008d79f66b3981fdd3c0158e853f3d36a87",
+        "width": 768
+      },
+      {
+        "css_width": 390,
+        "cut": false,
+        "file": "screenshot-390.png",
+        "height": 900,
+        "sha256": "e4e877312cf5c9b6cd430f8637b6ca3af0c00c38a5c6394d0bdaed8e636bff75",
+        "width": 390
+      }
+    ],
+    "sign_in_page": false,
+    "signed_in": false,
+    "signed_in_site": null,
+    "title": "Subway Runner",
+    "url": "http://127.0.0.1:57770/en/shooting"
+  },
+  "summary": "Captured http://127.0.0.1:57770/en/shooting: 3 screenshot(s), 10 outline items, 0 headings, 0 images, 0 links, 0 forms → /Users/mac/Downloads/出海小游戏插件/subway-surfers-game/checks/round-0/routes/en-shooting.",
+  "confidence": "observed",
+  "authority": "our-run",
+  "environment": {
+    "clean_room": true,
+    "engine": "cdp",
+    "engine_version": "1.3",
+    "host": "macos-aarch64"
+  },
+  "limitations": [
+    {
+      "code": "one_state",
+      "message": "One state of the page: menus, dialogs and content behind interactions are not opened."
+    },
+    {
+      "code": "visitor_view",
+      "message": "Clean room: only what a visitor sees was kept (screenshots, visible text, measured layout and styles); not the page's HTML, CSS rules, scripts, requests or errors."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "url",
+      "value": "http://127.0.0.1:57770/en/shooting"
+    },
+    {
+      "kind": "path",
+      "value": "/Users/mac/Downloads/出海小游戏插件/subway-surfers-game/checks/round-0/routes/en-shooting"
+    }
+  ],
+  "links": []
+}
