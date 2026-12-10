@@ -7,3 +7,4 @@ checks/
 inbox/
 *.log
 agent-session.jsonl
+video/frame-*.jpg
