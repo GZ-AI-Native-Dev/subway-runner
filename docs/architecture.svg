@@ -1,0 +1,330 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1200" viewBox="0 0 1900 1200" font-family="LXGW WenKai, sans-serif">
+  <defs>
+    <filter id="rough" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.017" numOctaves="3" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>
+    </filter>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+    <marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1.4,1.4 L10.6,6 L1.4,10.6" fill="none" stroke="#2B2B33" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#D9D2C0" opacity="0.55"/></pattern>
+    <path id="spark" d="M0,-11 L3,-3 L11,0 L3,3 L0,11 L-3,3 L-11,0 L-3,-3 Z"/>
+    <g id="runner" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#2B2B33" stroke-width="4" opacity="0.55" fill="none">
+        <path d="M150,212 L118,216"/><path d="M144,242 L108,248"/><path d="M152,272 L122,280"/>
+      </g>
+      <g transform="rotate(-12 218 228)">
+        <rect x="192" y="196" width="46" height="66" rx="13" fill="#3E9E84" stroke="#2B2B33" stroke-width="6"/>
+        <path d="M200,214 L230,214" stroke="#2B2B33" stroke-width="3.5" opacity="0.6"/>
+      </g>
+      <path d="M242,208 Q214,226 206,246" fill="none" stroke="#2B2B33" stroke-width="23"/>
+      <path d="M242,208 Q214,226 206,246" fill="none" stroke="#DE6A5C" stroke-width="14"/>
+      <circle cx="205" cy="250" r="9.5" fill="#FFD9B8" stroke="#2B2B33" stroke-width="4.5"/>
+      <path d="M252,280 Q220,318 198,302" fill="none" stroke="#2B2B33" stroke-width="25"/>
+      <path d="M252,280 Q220,318 198,302" fill="none" stroke="#3E7CB1" stroke-width="16"/>
+      <path d="M190,290 Q170,294 172,310 Q186,320 204,312 Q208,298 198,292 Z" fill="#FFFDF8" stroke="#2B2B33" stroke-width="5"/>
+      <path d="M176,308 Q190,315 202,310" fill="none" stroke="#DE6A5C" stroke-width="4"/>
+      <path d="M236,196 Q226,252 238,284 L298,284 Q312,240 300,198 Q268,186 236,196 Z" fill="#FFFDF8" stroke="#2B2B33" stroke-width="6"/>
+      <path d="M252,260 L286,260" stroke="#DE6A5C" stroke-width="4" fill="none"/>
+      <path d="M258,196 Q268,206 282,198" fill="none" stroke="#2B2B33" stroke-width="3.5" opacity="0.5"/>
+      <path d="M284,282 Q318,310 302,350" fill="none" stroke="#2B2B33" stroke-width="25"/>
+      <path d="M284,282 Q318,310 302,350" fill="none" stroke="#3E7CB1" stroke-width="16"/>
+      <path d="M288,346 Q284,368 302,372 L332,372 Q340,356 324,350 Q308,342 288,346 Z" fill="#FFFDF8" stroke="#2B2B33" stroke-width="5"/>
+      <path d="M292,366 L334,366" stroke="#DE6A5C" stroke-width="4" fill="none"/>
+      <path d="M296,210 Q322,230 338,210" fill="none" stroke="#2B2B33" stroke-width="23"/>
+      <path d="M296,210 Q322,230 338,210" fill="none" stroke="#DE6A5C" stroke-width="14"/>
+      <rect x="334" y="168" width="21" height="36" rx="6" fill="#DE6A5C" stroke="#2B2B33" stroke-width="4.5"/>
+      <rect x="339" y="158" width="11" height="11" rx="3" fill="#6D6D78" stroke="#2B2B33" stroke-width="3.5"/>
+      <circle cx="340" cy="206" r="10" fill="#FFD9B8" stroke="#2B2B33" stroke-width="4.5"/>
+      <g fill="#DE6A5C" opacity="0.85"><circle cx="368" cy="152" r="3.4"/><circle cx="380" cy="142" r="2.6"/><circle cx="374" cy="162" r="2.2"/></g>
+      <circle cx="270" cy="150" r="46" fill="#FFD9B8" stroke="#2B2B33" stroke-width="6"/>
+      <circle cx="283" cy="154" r="4.2" fill="#2B2B33"/><circle cx="303" cy="150" r="4.2" fill="#2B2B33"/>
+      <path d="M287,170 Q297,179 307,169" fill="none" stroke="#2B2B33" stroke-width="4"/>
+      <circle cx="272" cy="170" r="7" fill="#F7B2A0" opacity="0.7"/>
+      <path d="M224,146 Q222,96 270,94 Q318,96 316,146 Q270,130 224,146 Z" fill="#DE6A5C" stroke="#2B2B33" stroke-width="6"/>
+      <path d="M284,98 Q306,104 312,134 Q298,124 284,122 Z" fill="#FFFDF8" stroke="#2B2B33" stroke-width="3.5"/>
+      <path d="M312,138 Q350,130 354,148 Q332,160 310,150 Z" fill="#C9503F" stroke="#2B2B33" stroke-width="5.5"/>
+      <circle cx="270" cy="94" r="5.5" fill="#C9503F" stroke="#2B2B33" stroke-width="3.5"/>
+    </g>
+  </defs>
+
+  <!-- paper -->
+  <rect width="1900" height="1200" fill="#FDFAF2"/>
+  <rect width="1900" height="1200" fill="url(#dots)"/>
+  <circle cx="240" cy="150" r="120" fill="#DCEBF7" filter="url(#soft)"/>
+  <circle cx="1700" cy="1050" r="130" fill="#FBE1DA" filter="url(#soft)"/>
+  <circle cx="1000" cy="1120" r="110" fill="#FFF4DC" filter="url(#soft)"/>
+
+  <!-- title -->
+  <text x="950" y="78" text-anchor="middle" font-family="Ma Shan Zheng" font-size="60" fill="#2B2B33" letter-spacing="2">Subway Runner · 游戏架构</text>
+  <path d="M640,96 Q950,110 1260,94" fill="none" stroke="#DE6A5C" stroke-width="7" stroke-linecap="round" opacity="0.55" filter="url(#rough)"/>
+  <rect x="470" y="112" width="960" height="40" rx="20" fill="#FBEFD2" stroke="#D99A34" stroke-width="2" filter="url(#rough)"/>
+  <text x="950" y="138" text-anchor="middle" font-size="17.5" fill="#5A4A2A">Three.js + Vite 纯前端复刻 —— 三车道 · 11 个界面状态 · 37 段原版路线循环 · 素材全本地</text>
+  <use href="#spark" x="560" y="52" fill="#D99A34"/>
+  <use href="#spark" x="1345" y="60" fill="#DE6A5C"/>
+  <use href="#runner" transform="translate(1668,6) scale(0.40)" filter="url(#rough)"/>
+
+  <!-- left panel -->
+  <rect x="40" y="185" width="1090" height="780" rx="22" fill="#FFFDF6" opacity="0.7" stroke="#6D6D78" stroke-width="1.8" stroke-dasharray="9 8"/>
+  <rect x="60" y="170" width="330" height="32" rx="8" fill="#FDFAF2"/>
+  <text x="72" y="194" font-family="Ma Shan Zheng" font-size="24" fill="#2B2B33">运行时主链路 · 一帧的旅程</text>
+  <rect x="352" y="176" width="46" height="16" rx="3" fill="#FFE9A8" opacity="0.9" transform="rotate(-4 375 184)"/>
+
+  <!-- input pills -->
+  <g font-size="14" fill="#2B2B33" text-anchor="middle">
+    <rect x="140" y="218" width="140" height="40" rx="20" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2" filter="url(#rough)"/>
+    <text x="210" y="243">跳跃 ↑ / W</text>
+    <rect x="300" y="218" width="120" height="40" rx="20" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2" filter="url(#rough)"/>
+    <text x="360" y="243">翻滚 ↓ / S</text>
+    <rect x="440" y="218" width="160" height="40" rx="20" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2" filter="url(#rough)"/>
+    <text x="520" y="243">变道 ← → / A D</text>
+    <rect x="620" y="218" width="120" height="40" rx="20" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2" filter="url(#rough)"/>
+    <text x="680" y="243">滑板 空格</text>
+    <rect x="760" y="218" width="130" height="40" rx="20" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2" filter="url(#rough)"/>
+    <text x="825" y="243">暂停 Esc / P</text>
+    <rect x="910" y="218" width="120" height="40" rx="20" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2" filter="url(#rough)"/>
+    <text x="970" y="243">触屏滑动</text>
+  </g>
+  <path d="M210,258 L210,268 L970,268 L970,258 M585,268 L585,296" fill="none" stroke="#2B2B33" stroke-width="2" marker-end="url(#ah)"/>
+
+  <!-- hard-rule gate -->
+  <rect x="180" y="300" width="810" height="44" rx="12" fill="#FFF6F2" stroke="#DE6A5C" stroke-width="2" stroke-dasharray="10 7" filter="url(#rough)"/>
+  <path d="M204,312 L216,316 L216,326 Q216,334 204,338 Q192,334 192,326 L192,316 Z" fill="none" stroke="#DE6A5C" stroke-width="2.2"/>
+  <path d="M199,325 L203,329 L210,320" fill="none" stroke="#DE6A5C" stroke-width="2.2"/>
+  <text x="230" y="328" font-size="15" fill="#8A3F34">硬规则：零运行时网络请求 · 素材全部本地 · 不新增 npm 依赖 · build 必须绿</text>
+  <rect x="880" y="308" width="94" height="28" rx="14" fill="#DE6A5C"/>
+  <text x="927" y="327" text-anchor="middle" font-size="13.5" fill="#FFFDF8">离线可玩</text>
+  <path d="M585,344 Q400,380 215,420" fill="none" stroke="#2B2B33" stroke-width="2.2" marker-end="url(#ah)"/>
+  <text x="330" y="376" font-size="11" fill="#6D6D78">一帧开始</text>
+
+  <!-- row 1 -->
+  <g transform="rotate(-0.3 210 491)">
+    <rect x="70" y="435" width="290" height="126" rx="14" fill="#DCEBF7" opacity="0.45"/>
+    <rect x="65" y="428" width="290" height="126" rx="14" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.4"/>
+    <circle cx="91" cy="454" r="14.5" fill="#3E7CB1"/><text x="91" y="459.5" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFDF8">1</text>
+    <text x="113" y="461" font-size="21" font-weight="bold" fill="#2B2B33">输入处理</text>
+    <text x="339" y="458" text-anchor="end" font-size="10.5" fill="#6D6D78">input</text>
+    <path d="M81,474 L339,474" stroke="#C9C2B0" stroke-width="1.6" stroke-dasharray="2 6"/>
+    <text x="81" y="500" font-size="13.2" fill="#3A3A44">键盘 / 触屏滑动 / 点击，三车道变道</text>
+    <text x="81" y="524" font-size="13.2" fill="#3A3A44">输入缓冲 + 土狼时间，操作更跟手</text>
+  </g>
+  <g transform="rotate(0.25 580 491)">
+    <rect x="440" y="435" width="290" height="126" rx="14" fill="#FBEFD2" opacity="0.45"/>
+    <rect x="435" y="428" width="290" height="126" rx="14" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.4"/>
+    <circle cx="461" cy="454" r="14.5" fill="#D99A34"/><text x="461" y="459.5" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFDF8">2</text>
+    <text x="483" y="461" font-size="21" font-weight="bold" fill="#2B2B33">状态机</text>
+    <text x="709" y="458" text-anchor="end" font-size="10.5" fill="#6D6D78">flow.js</text>
+    <path d="M451,474 L709,474" stroke="#C9C2B0" stroke-width="1.6" stroke-dasharray="2 6"/>
+    <text x="451" y="500" font-size="13.2" fill="#3A3A44">11 个界面状态 + crash 过渡</text>
+    <text x="451" y="524" font-size="13.2" fill="#3A3A44">owner + setState，禁止递归切换</text>
+  </g>
+  <g transform="rotate(-0.2 950 491)">
+    <rect x="810" y="435" width="290" height="126" rx="14" fill="#E9E4FA" opacity="0.45"/>
+    <rect x="805" y="428" width="290" height="126" rx="14" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.4"/>
+    <circle cx="831" cy="454" r="14.5" fill="#7C6BCB"/><text x="831" y="459.5" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFDF8">3</text>
+    <text x="853" y="461" font-size="21" font-weight="bold" fill="#2B2B33">物理碰撞</text>
+    <text x="1079" y="458" text-anchor="end" font-size="10.5" fill="#6D6D78">physics</text>
+    <path d="M821,474 L1079,474" stroke="#C9C2B0" stroke-width="1.6" stroke-dasharray="2 6"/>
+    <text x="821" y="500" font-size="13.2" fill="#3A3A44">跳跃 / 翻滚 / 空中下潜 · 车顶行走</text>
+    <text x="821" y="524" font-size="13.2" fill="#3A3A44">坡道上车 · 移动火车 · 车道 ±4.3</text>
+  </g>
+  <path d="M355,491 L429,491" fill="none" stroke="#2B2B33" stroke-width="2.2" marker-end="url(#ah)"/>
+  <text x="392" y="481" text-anchor="middle" font-size="11" fill="#6D6D78">事件</text>
+  <path d="M725,491 L799,491" fill="none" stroke="#2B2B33" stroke-width="2.2" marker-end="url(#ah)"/>
+  <text x="762" y="481" text-anchor="middle" font-size="11" fill="#6D6D78">play</text>
+  <path d="M950,554 L950,586" fill="none" stroke="#2B2B33" stroke-width="2.2" marker-end="url(#ah)"/>
+  <text x="962" y="575" font-size="11" fill="#6D6D78">前进</text>
+
+  <!-- row 2 (R to L) -->
+  <g transform="rotate(0.3 950 655)">
+    <rect x="810" y="599" width="290" height="126" rx="14" fill="#DCF2E7" opacity="0.45"/>
+    <rect x="805" y="592" width="290" height="126" rx="14" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.4"/>
+    <circle cx="831" cy="618" r="14.5" fill="#3E9E84"/><text x="831" y="623.5" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFDF8">4</text>
+    <text x="853" y="625" font-size="21" font-weight="bold" fill="#2B2B33">程序化关卡</text>
+    <text x="1079" y="622" text-anchor="end" font-size="10.5" fill="#6D6D78">level.js</text>
+    <path d="M821,638 L1079,638" stroke="#C9C2B0" stroke-width="1.6" stroke-dasharray="2 6"/>
+    <text x="821" y="664" font-size="13.2" fill="#3A3A44">原版 37 段路线 · 种子随机分支</text>
+    <text x="821" y="688" font-size="13.2" fill="#3A3A44">Unity ×0.215 换算 · validate() 校验</text>
+  </g>
+  <g transform="rotate(-0.25 580 655)">
+    <rect x="440" y="599" width="290" height="126" rx="14" fill="#FBE1DA" opacity="0.45"/>
+    <rect x="435" y="592" width="290" height="126" rx="14" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.4"/>
+    <circle cx="461" cy="618" r="14.5" fill="#DE6A5C"/><text x="461" y="623.5" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFDF8">5</text>
+    <text x="483" y="625" font-size="21" font-weight="bold" fill="#2B2B33">对象池</text>
+    <text x="709" y="622" text-anchor="end" font-size="10.5" fill="#6D6D78">pools</text>
+    <path d="M451,638 L709,638" stroke="#C9C2B0" stroke-width="1.6" stroke-dasharray="2 6"/>
+    <text x="451" y="664" font-size="13.2" fill="#3A3A44">火车 / 路障 / 金币 / 道具全部复用</text>
+    <text x="451" y="688" font-size="13.2" fill="#3A3A44">出屏即回收，跑局中零分配压力</text>
+  </g>
+  <g transform="rotate(0.2 210 655)">
+    <rect x="70" y="599" width="290" height="126" rx="14" fill="#DCEBF7" opacity="0.45"/>
+    <rect x="65" y="592" width="290" height="126" rx="14" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.4"/>
+    <circle cx="91" cy="618" r="14.5" fill="#3E7CB1"/><text x="91" y="623.5" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFDF8">6</text>
+    <text x="113" y="625" font-size="21" font-weight="bold" fill="#2B2B33">经济存档</text>
+    <text x="339" y="622" text-anchor="end" font-size="10.5" fill="#6D6D78">save</text>
+    <path d="M81,638 L339,638" stroke="#C9C2B0" stroke-width="1.6" stroke-dasharray="2 6"/>
+    <text x="81" y="664" font-size="13.2" fill="#3A3A44">金币 · 钥匙 · 滑板 · 角色解锁</text>
+    <text x="81" y="688" font-size="13.2" fill="#3A3A44">localStorage 防 NaN / 防坏 JSON</text>
+  </g>
+  <path d="M805,655 L731,655" fill="none" stroke="#2B2B33" stroke-width="2.2" marker-end="url(#ah)"/>
+  <text x="768" y="645" text-anchor="middle" font-size="11" fill="#6D6D78">出块</text>
+  <path d="M435,655 L361,655" fill="none" stroke="#2B2B33" stroke-width="2.2" marker-end="url(#ah)"/>
+  <text x="398" y="645" text-anchor="middle" font-size="11" fill="#6D6D78">拾取</text>
+  <path d="M210,718 L210,750" fill="none" stroke="#2B2B33" stroke-width="2.2" marker-end="url(#ah)"/>
+  <text x="222" y="739" font-size="11" fill="#6D6D78">快照</text>
+
+  <!-- row 3 -->
+  <g transform="rotate(-0.25 210 819)">
+    <rect x="70" y="763" width="290" height="126" rx="14" fill="#FBEFD2" opacity="0.45"/>
+    <rect x="65" y="756" width="290" height="126" rx="14" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.4"/>
+    <circle cx="91" cy="782" r="14.5" fill="#D99A34"/><text x="91" y="787.5" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFDF8">7</text>
+    <text x="113" y="789" font-size="21" font-weight="bold" fill="#2B2B33">渲染</text>
+    <text x="339" y="786" text-anchor="end" font-size="10.5" fill="#6D6D78">render</text>
+    <path d="M81,802 L339,802" stroke="#C9C2B0" stroke-width="1.6" stroke-dasharray="2 6"/>
+    <text x="81" y="828" font-size="13.2" fill="#3A3A44">Three.js r169 · CPU 蒙皮烘焙</text>
+    <text x="81" y="852" font-size="13.2" fill="#3A3A44">自适应分辨率 · 无阴影贴图 · 暂停停绘</text>
+  </g>
+  <g transform="rotate(0.3 580 819)">
+    <rect x="440" y="763" width="290" height="126" rx="14" fill="#E9E4FA" opacity="0.45"/>
+    <rect x="435" y="756" width="290" height="126" rx="14" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.4"/>
+    <circle cx="461" cy="782" r="14.5" fill="#7C6BCB"/><text x="461" y="787.5" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFDF8">8</text>
+    <text x="483" y="789" font-size="21" font-weight="bold" fill="#2B2B33">UI 音频</text>
+    <text x="709" y="786" text-anchor="end" font-size="10.5" fill="#6D6D78">ui · audio</text>
+    <path d="M451,802 L709,802" stroke="#C9C2B0" stroke-width="1.6" stroke-dasharray="2 6"/>
+    <text x="451" y="828" font-size="13.2" fill="#3A3A44">ui.webp 138 帧图集 → CSS 精灵</text>
+    <text x="451" y="852" font-size="13.2" fill="#3A3A44">WebAudio 原版 ogg 音效 + 主题曲</text>
+  </g>
+  <g transform="rotate(-0.3 950 819)">
+    <rect x="810" y="763" width="290" height="126" rx="14" fill="#DCF2E7" opacity="0.45"/>
+    <rect x="805" y="756" width="290" height="126" rx="14" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.4"/>
+    <circle cx="831" cy="782" r="14.5" fill="#3E9E84"/><text x="831" y="787.5" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFDF8">9</text>
+    <text x="853" y="789" font-size="21" font-weight="bold" fill="#2B2B33">覆盖 3D</text>
+    <text x="1079" y="786" text-anchor="end" font-size="10.5" fill="#6D6D78">overlays</text>
+    <path d="M821,802 L1079,802" stroke="#C9C2B0" stroke-width="1.6" stroke-dasharray="2 6"/>
+    <text x="821" y="828" font-size="13.2" fill="#3A3A44">标题 / 新高分 / Save me! 小场景</text>
+    <text x="821" y="852" font-size="13.2" fill="#3A3A44">首次进入懒构建，不阻塞首帧</text>
+  </g>
+  <path d="M355,819 L429,819" fill="none" stroke="#2B2B33" stroke-width="2.2" marker-end="url(#ah)"/>
+  <text x="392" y="809" text-anchor="middle" font-size="11" fill="#6D6D78">绘制</text>
+  <path d="M725,819 L799,819" fill="none" stroke="#2B2B33" stroke-width="2.2" marker-end="url(#ah)"/>
+  <text x="762" y="809" text-anchor="middle" font-size="11" fill="#6D6D78">叠加</text>
+
+  <!-- delivery bar -->
+  <rect x="65" y="902" width="1040" height="46" rx="12" fill="#EFF7FF" stroke="#3E7CB1" stroke-width="2" filter="url(#rough)"/>
+  <text x="85" y="921" font-size="14" font-weight="bold" fill="#2A5A86">交付：npm run build → dist 静态托管 · 桌面 + 移动浏览器即开即玩 · MIT 开源</text>
+  <text x="85" y="939" font-size="11.5" fill="#5A7A9A">window.__game / window.__flow 调试钩子 · 金像素回归守着 11 个界面状态</text>
+
+  <!-- right panel -->
+  <rect x="1190" y="185" width="670" height="780" rx="22" fill="#FFFDF6" opacity="0.7" stroke="#6D6D78" stroke-width="1.8" stroke-dasharray="9 8"/>
+  <rect x="1210" y="170" width="300" height="32" rx="8" fill="#FDFAF2"/>
+  <text x="1222" y="194" font-family="Ma Shan Zheng" font-size="24" fill="#2B2B33">资产与工具链 · 离线管线</text>
+  <rect x="1478" y="176" width="46" height="16" rx="3" fill="#FFE9A8" opacity="0.9" transform="rotate(3 1501 184)"/>
+
+  <g transform="rotate(0.25 1525 319)">
+    <rect x="1216" y="256" width="630" height="143" rx="14" fill="#DCEBF7" opacity="0.45"/>
+    <rect x="1210" y="248" width="630" height="143" rx="14" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.4"/>
+    <path d="M1236,278 L1252,270 L1268,278 L1268,296 L1252,304 L1236,296 Z M1236,278 L1252,286 L1268,278 M1252,286 L1252,304" fill="none" stroke="#3E7CB1" stroke-width="2.5" stroke-linejoin="round"/>
+    <text x="1284" y="292" font-size="21" font-weight="bold" fill="#2B2B33">真实资产</text>
+    <text x="1824" y="288" text-anchor="end" font-size="10.5" fill="#6D6D78">app/public/game</text>
+    <path d="M1226,306 L1824,306" stroke="#C9C2B0" stroke-width="1.6" stroke-dasharray="2 6"/>
+    <text x="1226" y="330" font-size="13.2" fill="#3A3A44">原版 .pk 模型包 + 动画 clips · ui.webp 图集 138 帧</text>
+    <text x="1226" y="352" font-size="13.2" fill="#3A3A44">ogg 音效与主题曲 · 全部随仓库本地加载</text>
+    <text x="1226" y="374" font-size="13.2" fill="#3A3A44">无 CDN、无运行时网络请求</text>
+  </g>
+  <g transform="rotate(-0.2 1525 472)">
+    <rect x="1216" y="409" width="630" height="143" rx="14" fill="#FBEFD2" opacity="0.45"/>
+    <rect x="1210" y="401" width="630" height="143" rx="14" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.4"/>
+    <path d="M1244,424 Q1236,424 1236,432 L1236,440 Q1236,446 1230,446 Q1236,446 1236,452 L1236,460 Q1236,468 1244,468 M1260,424 Q1268,424 1268,432 L1268,440 Q1268,446 1274,446 Q1268,446 1268,452 L1268,460 Q1268,468 1260,468" fill="none" stroke="#D99A34" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="1284" y="445" font-size="21" font-weight="bold" fill="#2B2B33">.pk 解码器</text>
+    <text x="1824" y="441" text-anchor="end" font-size="10.5" fill="#6D6D78">pk.js</text>
+    <path d="M1226,459 L1824,459" stroke="#C9C2B0" stroke-width="1.6" stroke-dasharray="2 6"/>
+    <text x="1226" y="483" font-size="13.2" fill="#3A3A44">逆向原版打包格式：UTF-16LE 头 + 缓冲表</text>
+    <text x="1226" y="505" font-size="13.2" fill="#3A3A44">量化 / 压缩流解码 → Three.js 网格</text>
+    <text x="1226" y="527" font-size="13.2" fill="#3A3A44">26 关节骨架共享 · CPU 蒙皮烘焙</text>
+  </g>
+  <g transform="rotate(0.2 1525 625)">
+    <rect x="1216" y="562" width="630" height="143" rx="14" fill="#DCF2E7" opacity="0.45"/>
+    <rect x="1210" y="554" width="630" height="143" rx="14" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.4"/>
+    <path d="M1252,576 L1268,582 L1268,596 Q1268,608 1252,614 Q1236,608 1236,596 L1236,582 Z" fill="none" stroke="#3E9E84" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M1244,594 L1250,600 L1261,587" fill="none" stroke="#3E9E84" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="1284" y="598" font-size="21" font-weight="bold" fill="#2B2B33">回归测试</text>
+    <text x="1824" y="594" text-anchor="end" font-size="10.5" fill="#6D6D78">flow-shots.mjs</text>
+    <path d="M1226,612 L1824,612" stroke="#C9C2B0" stroke-width="1.6" stroke-dasharray="2 6"/>
+    <text x="1226" y="636" font-size="13.2" fill="#3A3A44">无头 Chrome 遍历 11 状态 · DOM 地标断言</text>
+    <text x="1226" y="658" font-size="13.2" fill="#3A3A44">5 块静态面板金像素比对（容差 2.5）</text>
+    <text x="1226" y="680" font-size="13.2" fill="#3A3A44">21 秒真实跑局：分数必须上涨</text>
+  </g>
+  <g transform="rotate(-0.25 1525 778)">
+    <rect x="1216" y="715" width="630" height="143" rx="14" fill="#E9E4FA" opacity="0.45"/>
+    <rect x="1210" y="707" width="630" height="143" rx="14" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.4"/>
+    <rect x="1234" y="730" width="36" height="26" rx="5" fill="none" stroke="#7C6BCB" stroke-width="2.5"/>
+    <path d="M1242,730 L1246,722 L1258,722 L1262,730" fill="none" stroke="#7C6BCB" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="1252" cy="743" r="7" fill="none" stroke="#7C6BCB" stroke-width="2.5"/>
+    <text x="1284" y="751" font-size="21" font-weight="bold" fill="#2B2B33">录制驱动</text>
+    <text x="1824" y="747" text-anchor="end" font-size="10.5" fill="#6D6D78">tools/</text>
+    <path d="M1226,765 L1824,765" stroke="#C9C2B0" stroke-width="1.6" stroke-dasharray="2 6"/>
+    <text x="1226" y="789" font-size="13.2" fill="#3A3A44">record.mjs 自动驾驶 → screencast → ffmpeg</text>
+    <text x="1226" y="811" font-size="13.2" fill="#3A3A44">cdp.mjs 通用步骤驱动 · goldendiff.py</text>
+    <text x="1226" y="833" font-size="13.2" fill="#3A3A44">goldens/ 基线随仓库提交</text>
+  </g>
+
+  <!-- cross-panel arrows -->
+  <path d="M1188,320 L1136,320" fill="none" stroke="#3E7CB1" stroke-width="2.4" marker-end="url(#ah)"/>
+  <text x="1162" y="308" text-anchor="middle" font-size="10.5" fill="#3E7CB1">资产供给</text>
+  <path d="M1136,560 L1188,560" fill="none" stroke="#DE6A5C" stroke-width="2.4" marker-end="url(#ah)"/>
+  <text x="1162" y="548" text-anchor="middle" font-size="10.5" fill="#DE6A5C">像素取证</text>
+
+  <!-- bottom band -->
+  <rect x="40" y="982" width="1820" height="146" rx="22" fill="#FFFDF6" opacity="0.7" stroke="#6D6D78" stroke-width="1.8" stroke-dasharray="9 8"/>
+  <rect x="60" y="967" width="220" height="32" rx="8" fill="#FDFAF2"/>
+  <text x="72" y="991" font-family="Ma Shan Zheng" font-size="24" fill="#2B2B33">底座 · 横切能力</text>
+  <g font-size="12.5" fill="#3A3A44">
+    <g transform="rotate(-0.2 240 1060)">
+      <rect x="75" y="1017" width="340" height="100" rx="12" fill="#DCEBF7" opacity="0.45"/>
+      <rect x="70" y="1010" width="340" height="100" rx="12" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.2"/>
+      <circle cx="92" cy="1036" r="6" fill="#3E7CB1"/>
+      <text x="106" y="1042" font-size="18" font-weight="bold" fill="#2B2B33">Three.js r169</text>
+      <text x="88" y="1068">WebGL 场景 / 相机 / 灯光</text>
+      <text x="88" y="1090">无游戏引擎、无 UI 框架</text>
+    </g>
+    <g transform="rotate(0.2 595 1060)">
+      <rect x="430" y="1017" width="340" height="100" rx="12" fill="#FBEFD2" opacity="0.45"/>
+      <rect x="425" y="1010" width="340" height="100" rx="12" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.2"/>
+      <circle cx="447" cy="1036" r="6" fill="#D99A34"/>
+      <text x="461" y="1042" font-size="18" font-weight="bold" fill="#2B2B33">Vite 5</text>
+      <text x="443" y="1068">ES 模块 · 顶层 await</text>
+      <text x="443" y="1090">build → 静态 dist</text>
+    </g>
+    <g transform="rotate(-0.2 950 1060)">
+      <rect x="785" y="1017" width="340" height="100" rx="12" fill="#DCF2E7" opacity="0.45"/>
+      <rect x="780" y="1010" width="340" height="100" rx="12" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.2"/>
+      <circle cx="802" cy="1036" r="6" fill="#3E9E84"/>
+      <text x="816" y="1042" font-size="18" font-weight="bold" fill="#2B2B33">纯前端</text>
+      <text x="798" y="1068">无服务端 / 账号 / 网络</text>
+      <text x="798" y="1090">打开浏览器即玩</text>
+    </g>
+    <g transform="rotate(0.2 1305 1060)">
+      <rect x="1140" y="1017" width="340" height="100" rx="12" fill="#E9E4FA" opacity="0.45"/>
+      <rect x="1135" y="1010" width="340" height="100" rx="12" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.2"/>
+      <circle cx="1157" cy="1036" r="6" fill="#7C6BCB"/>
+      <text x="1171" y="1042" font-size="18" font-weight="bold" fill="#2B2B33">桌面 + 移动</text>
+      <text x="1153" y="1068">键盘 / 触屏双输入</text>
+      <text x="1153" y="1090">Retina 2x · 自适应降采样</text>
+    </g>
+    <g transform="rotate(-0.2 1660 1060)">
+      <rect x="1495" y="1017" width="340" height="100" rx="12" fill="#FBE1DA" opacity="0.45"/>
+      <rect x="1490" y="1010" width="340" height="100" rx="12" fill="#FFFDF8" stroke="#2B2B33" stroke-width="2.2"/>
+      <circle cx="1512" cy="1036" r="6" fill="#DE6A5C"/>
+      <text x="1526" y="1042" font-size="18" font-weight="bold" fill="#2B2B33">金像素守护</text>
+      <text x="1508" y="1068">11 状态 + 5 面板基线</text>
+      <text x="1508" y="1090">npm test 一键回归</text>
+    </g>
+  </g>
+
+  <use href="#spark" x="120" y="1160" fill="#D99A34"/>
+  <text x="950" y="1166" text-anchor="middle" font-size="13.6" fill="#6D6D78">Subway Runner · Three.js endless-runner study clone · MIT © 2026 GZ-AI-Native-Dev</text>
+  <use href="#spark" x="1780" y="1160" fill="#3E7CB1"/>
+  <rect width="1900" height="1200" filter="url(#grain)" opacity="0.5"/>
+</svg>
