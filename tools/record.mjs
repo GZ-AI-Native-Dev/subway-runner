@@ -50,15 +50,16 @@ for(let i=0;i<seq.length;i++){ await key(seq[i]); await sleep(DUR_MS/seq.length)
 await send('Page.stopScreencast'); await sleep(300);
 ws.close(); chrome.kill();
 console.log('frames written to', OUT);
-// Assemble a browser/GitHub-safe mp4: H.264 yuv420p TV-range (JPEG frames are full-range),
-// moov atom up front (+faststart) so web players start without range-fetching the tail.
-// Without these flags GitHub's blob page refuses to render a player at all.
-const ff = spawn('ffmpeg', [
-  '-y', '-v', 'error', '-framerate', '60', '-i', join(OUT, 'frame-%04d.jpg'),
-  '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p',
-  '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.0', '-crf', '20', '-preset', 'slow',
-  '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-  '-movflags', '+faststart', '-an', join(OUT, 'gameplay.mp4'),
-], { stdio: 'inherit' });
-await new Promise(r => ff.on('close', r));
-console.log('wrote', join(OUT, 'gameplay.mp4'));
+// Assemble browser/GitHub-safe mp4s: H.264 yuv420p TV-range (JPEG frames are full-range),
+// moov atom up front (+faststart). GitHub's blob page shows "can't show files that are
+// this big" and refuses a player for videos around 1 MB+, so gameplay.mp4 is a compact
+// 480p30 preview (<1 MB) and gameplay-hq.mp4 keeps the full-quality 720p60 master.
+const frames = join(OUT, 'frame-%04d.jpg');
+const encode = (args, out) => new Promise(r => {
+  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-framerate', '60', '-i', frames, ...args, '-an', out], { stdio: 'inherit' });
+  ff.on('close', r);
+});
+const safe = ['-pix_fmt', 'yuv420p', '-color_range', 'tv', '-movflags', '+faststart'];
+await encode(['-vf', 'scale=in_range=full:out_range=tv', '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.0', '-crf', '20', '-preset', 'slow', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', ...safe], join(OUT, 'gameplay-hq.mp4'));
+await encode(['-vf', 'scale=854:480,fps=30', '-c:v', 'libx264', '-profile:v', 'main', '-level', '3.1', '-crf', '27', '-preset', 'slow', ...safe], join(OUT, 'gameplay.mp4'));
+console.log('wrote', join(OUT, 'gameplay.mp4'), '(GitHub-previewable) and', join(OUT, 'gameplay-hq.mp4'));

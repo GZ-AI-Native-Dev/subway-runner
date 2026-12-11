@@ -68,7 +68,9 @@
 
 ### Auto-play demo
 
-<sub>▶ [video/gameplay.mp4](video/gameplay.mp4) — 14 seconds of scripted auto-play (keyboard driven, not hand-played), recorded by `tools/record.mjs`.</sub>
+https://github.com/GZ-AI-Native-Dev/subway-runner/blob/main/video/gameplay.mp4
+
+<sub>▶ 14 seconds of scripted auto-play (keyboard driven, not hand-played), recorded by `tools/record.mjs`; plays right on the GitHub page. 720p60 master: [video/gameplay-hq.mp4](video/gameplay-hq.mp4).</sub>
 
 ## Run
 
@@ -147,7 +149,7 @@ tools/
   svg2png.mjs         # architecture SVG → PNG export
   goldens/            # 5 committed panel baselines
 docs/                 # architecture diagram / showcase shots / banner / icon
-video/                # gameplay.mp4 and screenshots
+video/                # gameplay.mp4 (web preview) / gameplay-hq.mp4 (HQ master) and screenshots
 .claude/skills/       # agent skills (below)
 ```
 

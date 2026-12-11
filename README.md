@@ -68,7 +68,9 @@
 
 ### 自动演示
 
-<sub>▶ [video/gameplay.mp4](video/gameplay.mp4) — 14 秒自动驾驶实录（脚本驱动键盘，非手工操作），由 `tools/record.mjs` 录制。</sub>
+https://github.com/GZ-AI-Native-Dev/subway-runner/blob/main/video/gameplay.mp4
+
+<sub>▶ 14 秒自动驾驶实录（脚本驱动键盘，非手工操作），由 `tools/record.mjs` 录制，GitHub 页面可直接播放；720p60 高清版见 [video/gameplay-hq.mp4](video/gameplay-hq.mp4)。</sub>
 
 ## 运行
 
@@ -147,7 +149,7 @@ tools/
   svg2png.mjs         # 架构图 SVG → PNG 导出
   goldens/            # 5 块面板基线截图
 docs/                 # 架构图 / 展示图 / banner / icon
-video/                # gameplay.mp4 与截图
+video/                # gameplay.mp4（网页预览版）/ gameplay-hq.mp4（高清版）与截图
 .claude/skills/       # Agent 技能（见下）
 ```
 
