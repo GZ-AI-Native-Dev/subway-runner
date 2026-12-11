@@ -68,9 +68,9 @@
 
 ### 自动演示
 
-https://github.com/GZ-AI-Native-Dev/subway-runner/blob/main/video/gameplay.mp4
+https://github.com/user-attachments/assets/ed7e3de6-c889-404f-8518-fe52acbb630e
 
-<sub>▶ 14 秒自动驾驶实录（脚本驱动键盘，非手工操作），由 `tools/record.mjs` 录制，GitHub 页面可直接播放；720p60 高清版见 [video/gameplay-hq.mp4](video/gameplay-hq.mp4)。</sub>
+<sub>▶ 14 秒自动驾驶实录（脚本驱动键盘，非手工操作），由 `tools/record.mjs` 录制，上方即 GitHub 内嵌播放器。720p60 高清版：[在线播放](https://github.com/user-attachments/assets/ea50a80f-27c5-4581-a265-97d59d70f64b) / [仓库文件](video/gameplay-hq.mp4)。</sub>
 
 ## 运行
 

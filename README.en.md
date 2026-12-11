@@ -68,9 +68,9 @@
 
 ### Auto-play demo
 
-https://github.com/GZ-AI-Native-Dev/subway-runner/blob/main/video/gameplay.mp4
+https://github.com/user-attachments/assets/ed7e3de6-c889-404f-8518-fe52acbb630e
 
-<sub>▶ 14 seconds of scripted auto-play (keyboard driven, not hand-played), recorded by `tools/record.mjs`; plays right on the GitHub page. 720p60 master: [video/gameplay-hq.mp4](video/gameplay-hq.mp4).</sub>
+<sub>▶ 14 seconds of scripted auto-play (keyboard driven, not hand-played), recorded by `tools/record.mjs`; the player above is embedded by GitHub. 720p60 master: [stream](https://github.com/user-attachments/assets/ea50a80f-27c5-4581-a265-97d59d70f64b) / [repo file](video/gameplay-hq.mp4).</sub>
 
 ## Run
 

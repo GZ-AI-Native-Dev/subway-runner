@@ -37,7 +37,8 @@ from `GZ-AI-Native-Dev/dsh-commerce-plugin` — keep the two repos visually cons
      "点击放大 · 可编辑源文件 docs/architecture.svg（字体 + 导出命令）"; 3 bullets
      (per-frame pipeline / offline asset pipeline / golden-pixel guard).
    - **画面**: one `###` per screen (标题屏 / 跑局中 / Save me!), each image width 1080 + `<sub>` caption;
-     end with a ▶ link to `video/gameplay.mp4` (do not duplicate a screenshot as a fake video poster).
+     end with the embedded GitHub video player: a **user-attachments** URL alone on its line
+     (see "Video on GitHub" below; do not duplicate a screenshot as a fake video poster).
    - **运行**: env line, `cd app && npm install && npm run dev`, build/preview block, controls table
      (keyboard AND touch columns), buffering/coyote `<sub>` note.
    - **玩法**: bullets + pickup table (name / duration / effect), hoverboard, boosts, Save me!, shop.
@@ -47,6 +48,22 @@ from `GZ-AI-Native-Dev/dsh-commerce-plugin` — keep the two repos visually cons
    - **其他**: lazy overlay scenes, localStorage hardening, `window.__game/__flow` hooks, FLOW_SPEC.md.
    - **License**: MIT © 2026 GZ-AI-Native-Dev.
 9. Trailing `<sub>` keyword line (SEO-ish, both languages).
+
+## Video on GitHub (verified empirically)
+
+- GitHub renders an inline `<video>` player ONLY for **user-attachments** URLs
+  (`https://github.com/user-attachments/assets/<uuid>`) alone on a markdown line. Repo blob/raw/
+  relative mp4 links and raw `<video>` HTML render as plain links — a probe file confirmed all four fail.
+- The blob page refuses preview for videos ~1 MB+ ("can't show files that are this big right now").
+  Keep `video/gameplay.mp4` a compact 480p30 H.264 yuv420p TV-range +faststart preview (<1 MB) and
+  `video/gameplay-hq.mp4` the 720p60 master; `tools/record.mjs` encodes both from the screencast frames.
+- Upload without `gh --attach` (gh ≤2.86 lacks it): POST raw bytes to
+  `https://uploads.github.com/user-attachments/assets?name=<file>&content_type=video/mp4&repository_id=<numeric id>`
+  with `Authorization: Bearer $(gh auth token)`, `Content-Type: application/octet-stream`,
+  `Accept: application/vnd.github+json`; response JSON `url` is the embed URL. Numeric repo id comes
+  from the `octolytics-dimension-repository_id` meta tag on the repo HTML page. Record asset URLs in a
+  tracking issue (this repo: #1). Full-range `yuvj420p` inherits from JPEG frames unless you
+  `scale=in_range=full:out_range=tv`; `-pix_fmt yuv420p` alone is not enough.
 
 ## Image production
 
