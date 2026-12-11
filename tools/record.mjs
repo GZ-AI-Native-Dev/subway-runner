@@ -2,7 +2,7 @@
 // cast the page with Page.startScreencast, dispatch a lane/jump/roll cadence so the
 // character keeps running, and write JPEG frames to <out>/frame-NNNN.jpg.
 // Then ffmpeg assembles them into <out>.mp4. Usage: node tools/record.mjs [url] [outdir]
-import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, readFileSync, readdirSync, unlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -14,6 +14,8 @@ const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', process.argv[3] 
 const DUR_MS = 14000, W = 1280, H = 720;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 mkdirSync(OUT, { recursive: true });
+// Clear stale frames so a shorter new recording doesn't get extended by old tail frames.
+for (const f of readdirSync(OUT)) if (/^frame-\d+\.jpg$/.test(f)) unlinkSync(join(OUT, f));
 const dir = join(tmpdir(), 'rec-'+Date.now()); mkdirSync(dir, { recursive: true });
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [
   '--headless=new','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--mute-audio',
@@ -48,3 +50,15 @@ for(let i=0;i<seq.length;i++){ await key(seq[i]); await sleep(DUR_MS/seq.length)
 await send('Page.stopScreencast'); await sleep(300);
 ws.close(); chrome.kill();
 console.log('frames written to', OUT);
+// Assemble a browser/GitHub-safe mp4: H.264 yuv420p TV-range (JPEG frames are full-range),
+// moov atom up front (+faststart) so web players start without range-fetching the tail.
+// Without these flags GitHub's blob page refuses to render a player at all.
+const ff = spawn('ffmpeg', [
+  '-y', '-v', 'error', '-framerate', '60', '-i', join(OUT, 'frame-%04d.jpg'),
+  '-vf', 'scale=in_range=full:out_range=tv,format=yuv420p',
+  '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.0', '-crf', '20', '-preset', 'slow',
+  '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+  '-movflags', '+faststart', '-an', join(OUT, 'gameplay.mp4'),
+], { stdio: 'inherit' });
+await new Promise(r => ff.on('close', r));
+console.log('wrote', join(OUT, 'gameplay.mp4'));
